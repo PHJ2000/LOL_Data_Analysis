@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#111318" />
+    <title>픽노트 · 경기 데이터 비교</title>
+    <link rel="icon" href="app/mark.svg" />
+    <link rel="stylesheet" href="app/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap row top">
+        <div class="row brand">
+          <img src="app/mark.svg" alt="" width="36" height="36" /><b>픽노트</b
+          ><span>PICKNOTE</span>
+        </div>
+        <div class="row commands">
+          <button id="help" data-icon="help">사용 안내</button>
+          <button id="reset" data-icon="reload" hidden>초기화</button>
+          <button id="upload" class="primary" data-icon="file">
+            경기 CSV 열기
+          </button>
+          <input id="file" type="file" hidden accept=".csv,text/csv" />
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="intro row">
+        <div>
+          <div class="row title">
+            <h1>드래프트 비교</h1>
+            <span id="source">가상 예시</span>
+          </div>
+          <div class="row source">
+            <span id="meta"></span><button id="inspect">자료 검사</button>
+          </div>
+        </div>
+        <button id="print" data-icon="printer">인쇄</button>
+      </section>
+      <div id="load" hidden role="status" class="row">
+        <span>경기 기록을 읽고 있어요</span>
+        <progress
+          id="progress"
+          aria-label="분석 진행률"
+          max="100"
+          value="0"
+        ></progress>
+        <button id="cancel">취소</button>
+      </div>
+      <div role="alert" id="error" hidden></div>
+      <div id="data" hidden>
+        <section class="filters" aria-label="경기 범위">
+          <div class="series">
+            <label>리그<select id="league"></select></label>
+            <label
+              >비교 기준<select id="type">
+                <option value="split">스플릿</option>
+                <option value="patch">패치</option>
+                <option value="date">날짜 범위</option>
+              </select></label
+            >
+            <label><span class="a">A</span> 구간<select id="a"></select></label>
+            <button
+              id="swap"
+              data-icon="swap"
+              aria-label="두 구간 바꾸기"
+            ></button>
+            <label><span class="b">B</span> 구간<select id="b"></select></label>
+            <label
+              >단계<select id="stage">
+                <option value="">전체</option>
+                <option value="0">일반 경기</option>
+                <option value="1">플레이오프</option>
+              </select></label
+            >
+            <label class="check"
+              ><input type="checkbox" id="complete" />완전 기록만</label
+            >
+          </div>
+          <div id="dates" hidden>
+            <label
+              ><span class="a">A</span
+              ><input id="aFrom" type="date" aria-label="A 시작일" /> –
+              <input id="aTo" type="date" aria-label="A 종료일"
+            /></label>
+            <label
+              ><span class="b">B</span
+              ><input id="bFrom" type="date" aria-label="B 시작일" /> –
+              <input id="bTo" type="date" aria-label="B 종료일"
+            /></label>
+          </div>
+        </section>
+        <div id="notice" hidden role="status"></div>
+        <section id="content" hidden>
+          <p id="scope"></p>
+          <section id="overview" aria-label="비교 구간 요약"></section>
+          <nav aria-label="분석 보기" class="row views">
+            <button aria-pressed="true" id="changes">선택과 승률</button>
+            <button aria-pressed="false" id="advantages">포지션 우위</button>
+          </nav>
+          <section id="picks" class="workspace" aria-label="챔피언 선택 비교">
+            <section class="panel list">
+              <div id="roles" class="row" aria-label="포지션 선택"></div>
+              <div class="controls row">
+                <label class="row query"
+                  ><i data-icon="search"></i
+                  ><input
+                    type="search"
+                    id="search"
+                    placeholder="챔피언 검색"
+                    aria-label="챔피언 검색"
+                /></label>
+                <label class="row limit"
+                  >최소
+                  <input
+                    id="min"
+                    type="number"
+                    min="1"
+                    max="10000"
+                    value="11"
+                    inputmode="numeric"
+                  />회</label
+                >
+                <label class="check"
+                  ><input type="checkbox" id="both" />양쪽 모두</label
+                >
+              </div>
+              <div class="row info">
+                <span id="count" role="status"></span
+                ><select id="sort" aria-label="정렬 기준">
+                  <option value="magnitude">선택률 변화 큰순</option>
+                  <option value="delta">선택률 상승순</option>
+                  <option value="fall">선택률 하락순</option>
+                  <option value="b">B 선택률순</option>
+                  <option value="winB">B 승률순</option>
+                  <option value="change">승률 상승순</option>
+                  <option value="ban">B 금지율순</option>
+                  <option value="name">이름순</option></select
+                ><button id="summaryCsv" data-icon="save">CSV</button>
+              </div>
+              <div id="board"></div>
+              <div class="row pager">
+                <button
+                  id="prev"
+                  data-icon="left"
+                  aria-label="이전 페이지"
+                ></button
+                ><span id="page"></span
+                ><button
+                  id="next"
+                  data-icon="right"
+                  aria-label="다음 페이지"
+                ></button>
+              </div>
+              <p class="muted foot">
+                선택률은 구간의 경기 수가 분모입니다. 최소 선택 수는 기본적으로
+                한쪽 구간에서만 충족해도 됩니다. %p는 B에서 A를 뺀
+                퍼센트포인트입니다.
+              </p>
+            </section>
+            <aside class="panel" id="detail"></aside>
+          </section>
+          <section id="leads" class="panel" hidden aria-label="포지션별 우위">
+            <div class="row leadHead">
+              <h2>15분 골드 우위와 승리</h2>
+              <button id="leadCsv" data-icon="save">비교 CSV</button>
+            </div>
+            <p class="muted">
+              같은 포지션에서 15분에 골드가 많았던 진영이 최종 승리한
+              비율입니다. 골드가 같거나 기록이 없는 경기는 제외합니다.
+            </p>
+            <div class="row omit">
+              <label>제외해 볼 챔피언<select id="omit"></select></label>
+              <span id="omitted"></span>
+            </div>
+            <div id="leadRows"></div>
+            <p class="muted">
+              제외 후에는 해당 챔피언이 어느 포지션에서든 선택된 경기를 양쪽
+              진영 모두에서 뺍니다. 표본 구성도 달라지므로 승리 원인으로 해석할
+              수 없습니다.
+            </p>
+          </section>
+        </section>
+      </div>
+      <noscript>기록을 분석하려면 JavaScript를 사용하세요.</noscript>
+    </main>
+    <footer class="wrap row">
+      <span>픽노트 &nbsp; 1.0</span
+      ><span>현재 탭에서만 처리 · 새로고침 시 초기화</span>
+    </footer>
+    <dialog id="modal" aria-labelledby="heading">
+      <div class="row modalTop">
+        <h2 id="heading"></h2>
+        <button id="close" aria-label="닫기" data-icon="close"></button>
+      </div>
+      <section id="modalBody"></section>
+    </dialog>
+    <script src="app/records.js"></script>
+    <script src="app/demo.js"></script>
+    <script src="app/stats.js"></script>
+    <script src="app/view.js"></script>
+  </body>
+</html>

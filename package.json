@@ -1,0 +1,13 @@
+{
+  "name": "picknote",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node --test tests/data.cjs",
+    "test:browser": "node --test tests/flow.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}
