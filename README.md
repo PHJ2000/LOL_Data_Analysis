@@ -2,6 +2,10 @@
 
 스플릿, 패치 또는 날짜 구간 두 개를 정해 챔피언 선택률과 승률이 어떻게 달라졌는지 비교합니다. 같은 포지션에서 만난 상대, 15분 골드 우위와 최종 승리의 관계, 특정 선택을 뺐을 때의 차이를 함께 볼 수 있습니다.
 
+**[설치 없이 픽노트 열기 · PickNote.html](portable/PickNote.html)** · 79 KiB
+
+GitHub 파일 화면에서 **Download raw file**을 눌러 저장하고 브라우저로 여세요. 첫 실행에는 합성 경기만 사용합니다. 분석할 다른 자료는 CSV로 불러오세요. [SHA-256](portable/SHA256SUMS.txt)으로 파일을 확인할 수 있습니다.
+
 ## 파일 하나로 시작
 
 현대적인 데스크톱 브라우저에서 `index.html`을 엽니다. 이동할 때는 `node build.cjs`로 만든 **`dist/PickNote.html` 하나**만 가져가면 됩니다. 브라우저에서 분석할 때는 Python, Node.js, 외부 API, 서버가 필요 없습니다.
@@ -61,9 +65,17 @@ node compare.cjs --input 2023_LoL_match_data.csv --league LCK --table leads --ou
 node build.cjs
 npm test
 npm ci
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 npm run test:browser
+ENGINE=firefox npm run test:browser
+ENGINE=webkit npm run test:browser
 PICKNOTE_SOURCE=1 npm run test:browser
 ```
 
-기존 Chrome을 쓰려면 `PLAYWRIGHT_CHANNEL=chrome`을 설정하세요. 자동 검사는 합성 경기만 사용합니다.
+기존 Chrome을 쓰려면 `PLAYWRIGHT_CHANNEL=chrome`을 설정하세요. 자동 검사는 합성 경기만 사용합니다. 파일은 한 번에 1 MiB씩 읽어 별도 스레드에서 분석합니다. 읽기를 취소하면 직전 결과를 그대로 사용합니다.
+
+## 단일 파일 확인
+
+`portable` 폴더에서 `sha256sum -c SHA256SUMS.txt`를 실행합니다. macOS에서는 `shasum -a 256 -c SHA256SUMS.txt`를 사용할 수 있습니다. Windows PowerShell에서는 `Get-FileHash .\PickNote.html -Algorithm SHA256`의 결과를 대조하세요.
+
+소스를 바꿨다면 위의 개발 환경을 준비한 뒤 저장소 루트에서 `node build.cjs`로 다시 만드세요. 새 `dist/PickNote.html`을 점검한 다음 배포용 파일과 체크섬을 함께 갱신합니다.

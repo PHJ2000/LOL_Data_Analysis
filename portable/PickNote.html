@@ -1,0 +1,3204 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#111318" />
+    <title>픽노트 · 경기 데이터 비교</title>
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MiA0MiI+PHJlY3Qgd2lkdGg9IjQyIiBoZWlnaHQ9IjQyIiByeD0iMTIiIGZpbGw9IiNiNWY1ODQiLz48cGF0aCBkPSJNMTAgMTBoMjBsLTQgN0gxMnptMiAxMWgxNGwtNCA3SDEyem0wIDExaDdsLTQgNGgtM3oiIGZpbGw9IiMxMDIwMWMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgLTIpIi8+PHBhdGggZD0ibTI5IDIwIDMgMS04IDE0LTMtMXoiIGZpbGw9IiMxMDIwMWMiLz48L3N2Zz4K" />
+    <style>
+:root {
+  font:
+    15px/1.55 "Pretendard",
+    "Noto Sans KR",
+    "Malgun Gothic",
+    system-ui,
+    sans-serif;
+  color: #f0f2f6;
+  background: #111318;
+  letter-spacing: -0.024em;
+  --a: #b1abff;
+  --b: #b4f482;
+  --up: #b4f482;
+  --down: #ff967f;
+  --line: #30343d;
+  --faint: #252930;
+  --panel: #191c22;
+  --dark: #111318;
+  --muted: #a4adbd;
+  --pad: 21px;
+  accent-color: var(--b);
+  font-variant-numeric: tabular-nums;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+button,
+input,
+select {
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  min-width: 0;
+  min-height: 40px;
+  letter-spacing: inherit;
+  border: 1px solid #3c414b;
+  border-radius: 9px;
+  background: var(--panel);
+  padding: 7px 12px;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: center;
+  font-weight: 590;
+  line-height: 1.35;
+}
+button:disabled,
+select:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #e1ffb9;
+  outline-offset: 3px;
+}
+button.primary {
+  border-color: var(--b);
+  background: var(--b);
+  color: #1c3110;
+  font-weight: 730;
+}
+select {
+  padding: 0 7px;
+}
+a {
+  color: var(--b);
+}
+svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+h1 {
+  font-size: 30px;
+  letter-spacing: -0.05em;
+  font-weight: 750;
+}
+h2 {
+  font-size: 19px;
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+}
+h3 {
+  font-size: 16px;
+  letter-spacing: -0.026em;
+}
+.mute,
+.muted {
+  color: var(--muted);
+}
+.muted {
+  font-size: 13px;
+  line-height: 1.72;
+}
+.a {
+  --key: var(--a);
+  color: var(--a);
+}
+.b {
+  --key: var(--b);
+  color: var(--b);
+}
+.rise {
+  color: var(--up);
+}
+.fall {
+  color: var(--down);
+}
+.wrap {
+  max-width: 1280px;
+  width: 92%;
+  margin: auto;
+}
+.row,
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+.top {
+  justify-content: space-between;
+  padding: 14px 0;
+}
+.brand {
+  gap: 10px;
+}
+.brand b {
+  font-weight: 820;
+  font-size: 23px;
+  letter-spacing: -0.065em;
+}
+.brand span {
+  font: 700 11px/1.3 system-ui;
+  letter-spacing: 0.17em;
+  color: #b6c0cd;
+}
+.commands button {
+  font-size: 13px;
+}
+.commands #help {
+  border-color: transparent;
+  background: none;
+  color: #d1d6e1;
+}
+.intro {
+  padding: 28px 0 20px;
+  justify-content: space-between;
+}
+.title {
+  gap: 13px;
+}
+#source {
+  padding: 3px 9px;
+  background: #303439;
+  border: 1px solid #474c55;
+  color: #e0e6ee;
+  font-size: 12px;
+  font-weight: 590;
+  border-radius: 24px;
+}
+.source {
+  margin-top: 3px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+  gap: 4px 14px;
+}
+#inspect {
+  min-height: 28px;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 13px;
+  color: #d1d7e2;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#inspect.warn {
+  color: var(--down);
+}
+#load,
+#error,
+#notice {
+  margin: 12px 0;
+  padding: 14px 19px;
+  border: 1px solid #69512e;
+  background: #2a2216;
+  color: #ffd397;
+  border-radius: 14px;
+  font-size: 14px;
+}
+#load {
+  background: var(--panel);
+  border-color: var(--line);
+  color: var(--b);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+#load progress {
+  width: 40%;
+  height: 10px;
+}
+.filters {
+  margin: 7px auto 20px;
+}
+.series {
+  display: grid;
+  grid-template-columns: 1.1fr 1.1fr 1.3fr 38px 1.3fr 1.2fr auto;
+  gap: 12px;
+  align-items: end;
+}
+.series label:not(.check) {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  justify-content: start;
+  gap: 5px;
+  font-size: 13px;
+  color: #c5cdda;
+  font-weight: 540;
+  min-width: 0;
+}
+.series label span {
+  font-size: 14px;
+  font-weight: 740;
+}
+.series select {
+  display: block;
+  color: #f0f2f6;
+  font-size: 14px;
+  grid-column: 1/-1;
+  width: 100%;
+  font-weight: 580;
+  min-height: 43px;
+  padding: 0 10px;
+}
+#swap {
+  border: 0;
+  background: none;
+  color: #c6ccd6;
+  min-width: 0;
+  width: 38px;
+  padding: 0;
+  min-height: 43px;
+}
+.check {
+  gap: 7px;
+  font-weight: 510;
+  min-height: 43px;
+  color: #c9d0df;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.check input {
+  margin: 0;
+  width: 16px;
+  min-height: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+#dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding-top: 16px;
+}
+#dates label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 620;
+  font-size: 14px;
+}
+#dates input {
+  flex: 1;
+  min-width: 0;
+}
+#overview {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+}
+#overview article,
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  min-width: 0;
+}
+#overview article {
+  padding: 16px var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 18px;
+  flex-wrap: wrap;
+}
+#overview .a {
+  background: linear-gradient(110deg, #28283f, #1b1e2a);
+  border-color: #403f5f;
+}
+#overview .b {
+  background: linear-gradient(110deg, #243429, #1b2424);
+  border-color: #384e39;
+}
+.periodTop {
+  min-width: 0;
+}
+.periodTop h2 {
+  font-size: 17px;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.periodTop span {
+  display: inline-flex;
+  background: var(--key);
+  color: #12161c;
+  font-weight: 790;
+  font-size: 14px;
+  border-radius: 7px;
+  min-width: 26px;
+  min-height: 26px;
+  align-items: center;
+  justify-content: center;
+}
+.figures {
+  color: #f8fafc;
+  gap: 6px;
+  align-items: baseline;
+}
+.figures b {
+  font-size: 25px;
+  letter-spacing: -0.03em;
+}
+.figures span {
+  font-size: 14px;
+  font-weight: 600;
+}
+.figures small {
+  font-size: 12px;
+  color: #b3bbc6;
+  margin-left: 8px;
+}
+.diffCard svg {
+  color: #ced6df;
+}
+.views {
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+  margin: 18px 0 20px;
+}
+.views button {
+  padding: 0 3px;
+  min-height: 54px;
+  position: relative;
+  background: none;
+  border: 0;
+  color: #aab3c2;
+  border-radius: 0;
+  font-size: 16px;
+}
+.views button[aria-pressed="true"] {
+  font-weight: 710;
+  color: #fcfcff;
+}
+.views button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: var(--b);
+  border-radius: 5px;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 385px;
+  gap: 19px;
+  align-items: start;
+}
+.list {
+  padding: var(--pad) 0 15px;
+}
+#roles,
+.controls,
+.info,
+.foot {
+  margin: 0 var(--pad);
+}
+#roles {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+#roles button {
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  color: #c6ccd8;
+  min-height: 36px;
+  padding: 0 15px;
+}
+#roles button[aria-pressed="true"] {
+  background: #eceff4;
+  color: #1a1f26;
+  font-weight: 690;
+}
+.controls {
+  margin-top: 17px;
+  gap: 18px;
+}
+.query {
+  flex: 1;
+  min-width: 0;
+  border-radius: 9px;
+  border: 1px solid #383e48;
+  background: var(--dark);
+  padding-left: 12px;
+  gap: 7px;
+  color: var(--muted);
+}
+.query i {
+  display: flex;
+}
+.query:focus-within {
+  outline: 2px solid var(--b);
+}
+.query input {
+  border: none;
+  width: 100%;
+  min-height: 39px;
+  padding: 5px 6px 5px 0;
+  background: none;
+  color: #f4f5f8;
+  outline: none;
+}
+.query input::placeholder {
+  color: #979fad;
+}
+.limit {
+  font-size: 13px;
+  gap: 7px;
+  color: #c6cedb;
+  white-space: nowrap;
+}
+#min {
+  width: 71px;
+  padding: 5px 7px 5px 11px;
+  color: #f3f5fa;
+  background: var(--dark);
+  letter-spacing: 0;
+}
+#min[aria-invalid] {
+  border-color: var(--down);
+}
+.info {
+  margin-top: 13px;
+  justify-content: flex-end;
+  gap: 9px;
+}
+#count {
+  margin-right: auto;
+  font-size: 13px;
+  color: var(--muted);
+}
+#sort,
+#summaryCsv {
+  min-height: 35px;
+  font-size: 13px;
+  color: #e0e4ee;
+}
+#summaryCsv {
+  padding: 0 11px;
+}
+#board {
+  margin-top: 14px;
+}
+.dataRow {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr) minmax(
+      0,
+      1fr
+    ) 0.86fr 0.7fr;
+  text-align: right;
+  gap: 16px;
+  padding: 12px var(--pad);
+  width: 100%;
+  max-width: 100%;
+  font-size: 14px;
+}
+.dataRow > :first-child {
+  text-align: left;
+}
+.thead {
+  font-size: 13px;
+  font-weight: 590;
+  background: #20242b;
+  color: #b7c0cf;
+}
+.thead :nth-child(2) {
+  color: var(--a);
+}
+.thead :nth-child(3) {
+  color: var(--b);
+}
+.entry {
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid #2b3038;
+  min-height: 67px;
+  font-weight: 600;
+}
+.entry[aria-pressed="true"] {
+  box-shadow: inset 3px 0 var(--b);
+  background: #232d29;
+}
+.entry:focus-visible {
+  outline-offset: -3px;
+}
+.name {
+  display: grid;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+.name strong {
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.name small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.stack {
+  display: grid;
+  gap: 6px;
+}
+.stack b {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.meter {
+  display: block;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #353c46;
+  height: 5px;
+}
+.meter > span {
+  display: block;
+  height: 100%;
+  background: currentColor;
+  border-radius: 7px;
+}
+.pager {
+  justify-content: center;
+  gap: 17px;
+  margin-top: 15px;
+  color: #c8d0df;
+  font-size: 14px;
+}
+.pager button,
+#close {
+  padding: 0;
+  min-height: 36px;
+  width: 36px;
+}
+.foot {
+  margin-top: 16px;
+}
+.empty {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: var(--muted);
+  padding: 67px 20px;
+  gap: 16px;
+}
+#detail {
+  position: sticky;
+  top: 15px;
+  padding: var(--pad);
+  scroll-margin-top: 13px;
+}
+#detail:focus {
+  outline: none;
+}
+.chosen {
+  gap: 13px;
+  overflow-wrap: anywhere;
+}
+.chosen h2 {
+  font-size: 23px;
+  letter-spacing: -0.02em;
+}
+.avatar {
+  min-width: 48px;
+  height: 48px;
+  border: 1px solid #474764;
+  color: #d0cdff;
+  background: linear-gradient(135deg, #3e3e5b, #23253e);
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  font-weight: 750;
+}
+.detailTable {
+  margin: 16px 0 8px;
+}
+.detailTable > div {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr 1fr;
+  gap: 5px;
+  align-items: center;
+  min-height: 37px;
+  font-size: 13px;
+  border-bottom: 1px solid #2b3038;
+  color: #c6cfdd;
+}
+.detailTable > div:first-child {
+  min-height: 33px;
+}
+.detailTable > div:first-child > span {
+  color: var(--muted);
+}
+.detailTable strong {
+  text-align: right;
+  font-size: 14px;
+  font-weight: 630;
+}
+.detailTable > div:not(:first-child) strong {
+  color: #eef1f6;
+}
+details {
+  color: var(--muted);
+  font-size: 13px;
+}
+summary {
+  min-height: 34px;
+  cursor: pointer;
+  font-weight: 580;
+  display: list-item;
+  padding-top: 5px;
+}
+.pair {
+  justify-content: space-between;
+  gap: 6px;
+  margin: 7px 0;
+  font-size: 14px;
+}
+details .pair {
+  font-size: 12px;
+}
+.matchesTitle {
+  margin: 19px 0 9px;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.matchesTitle button {
+  font-size: 12px;
+  color: #dadde5;
+  min-height: 32px;
+  padding: 0 9px;
+}
+.opponent {
+  font-size: 13px;
+  justify-content: flex-end;
+  margin: 13px auto;
+  gap: 12px;
+}
+.opponent > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: auto;
+  min-width: 0;
+}
+.opponent b {
+  overflow-wrap: anywhere;
+}
+.opponent small {
+  flex-shrink: 0;
+  min-width: 36px;
+  text-align: center;
+  padding: 3px;
+  background: #303541;
+  color: #d0d6e1;
+  font-weight: 540;
+  border-radius: 5px;
+  font-size: 11px;
+}
+.opponent > span:not(:first-child) {
+  white-space: nowrap;
+}
+.omitAction {
+  margin-top: 13px;
+  width: 100%;
+  font-size: 14px;
+  min-height: 43px;
+}
+.back {
+  display: none;
+}
+#leads {
+  padding: 24px 26px;
+}
+.leadHead {
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.omit {
+  margin: 18px 0 12px;
+  gap: 15px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--muted);
+}
+.omit label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.omit select {
+  min-width: 150px;
+  max-width: 200px;
+  background: var(--dark);
+  color: #eef1f6;
+}
+.leadCard {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+  gap: 30px;
+}
+.leadBox .meter {
+  margin: 8px 0 9px;
+}
+.leadBox > div strong {
+  font-size: 20px;
+}
+.leadBox > div span {
+  margin-left: auto;
+  font-size: 13px;
+  color: #e4e8ef;
+}
+.leadBox p {
+  font-size: 13px;
+}
+.after {
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: #eef1f6;
+  margin-top: 9px;
+}
+footer {
+  justify-content: space-between;
+  padding: 19px 0;
+  margin: 25px auto 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+dialog {
+  width: min(94vw, 500px);
+  max-width: none;
+  max-height: 90vh;
+  background: var(--panel);
+  color: #edf1f8;
+  border: 1px solid #484e59;
+  padding: 0 22px 24px;
+  border-radius: 17px;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #090b10bb;
+}
+.modalTop {
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  padding: 17px 0;
+  background: var(--panel);
+  overflow-wrap: anywhere;
+}
+#close {
+  flex-shrink: 0;
+}
+dialog h3 {
+  margin: 14px 0 6px;
+}
+dialog p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: #c3cbd9;
+  margin: 7px 0 12px;
+  overflow-wrap: anywhere;
+}
+.opCard {
+  padding: 7px 0 11px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+@media (hover: hover) {
+  button:not(:disabled):hover,
+  #roles button[aria-pressed="false"]:hover {
+    background: #303641;
+    color: white;
+  }
+  button.primary:hover {
+    color: #193312;
+    background: #ceffa5;
+  }
+}
+@media (max-width: 1200px) {
+  :root {
+    --pad: 17px;
+  }
+  .wrap {
+    width: 94%;
+  }
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) 337px;
+    gap: 14px;
+  }
+  .dataRow {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .controls {
+    gap: 11px;
+  }
+  #roles button {
+    padding: 0 12px;
+  }
+  .series {
+    gap: 8px;
+  }
+  #overview article {
+    display: grid;
+    gap: 9px;
+  }
+  #overview .figures {
+    gap: 5px;
+  }
+  .leadCard {
+    gap: 21px;
+  }
+}
+@media (max-width: 930px) {
+  .workspace {
+    display: block;
+  }
+  #detail {
+    position: static;
+    margin-top: 15px;
+  }
+  .back {
+    display: inline-flex;
+    width: 100%;
+    margin-top: 10px;
+  }
+  .series {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .series label:nth-child(3) {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  .series label:nth-child(5) {
+    grid-row: 2;
+    grid-column: 2;
+  }
+  .series .check {
+    grid-row: 2;
+    grid-column: 3;
+    justify-content: center;
+  }
+  #swap {
+    display: none;
+  }
+  .entry {
+    min-height: 62px;
+  }
+  .dataRow {
+    gap: 19px;
+    font-size: 14px;
+  }
+  #detail .detailTable strong,
+  .opponent {
+    font-size: 15px;
+  }
+  #detail .matchesTitle {
+    margin-top: 12px;
+  }
+  .leadCard {
+    grid-template-columns: 1fr 1fr;
+    gap: 11px 27px;
+  }
+  .leadCard h3 {
+    grid-column: 1/-1;
+  }
+  #dates {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  :root {
+    --pad: 14px;
+  }
+  .wrap {
+    width: 92%;
+  }
+  .top {
+    padding: 10px 0;
+  }
+  .brand {
+    gap: 7px;
+  }
+  .brand b {
+    font-size: 20px;
+  }
+  .brand span {
+    display: none;
+  }
+  .brand img {
+    width: 31px;
+    height: 31px;
+  }
+  .commands {
+    gap: 5px;
+  }
+  .commands button {
+    font-size: 12px;
+    gap: 4px;
+    min-height: 37px;
+    padding: 0 8px;
+  }
+  .commands button svg {
+    width: 15px;
+    height: 15px;
+  }
+  #help svg,
+  #reset svg {
+    display: none;
+  }
+  .intro {
+    padding: 17px 0 10px;
+  }
+  .intro .title {
+    gap: 9px;
+  }
+  h1 {
+    font-size: 23px;
+  }
+  #source {
+    font-size: 11px;
+  }
+  .source {
+    font-size: 12px;
+    gap: 2px 11px;
+  }
+  #inspect {
+    font-size: 12px;
+  }
+  #print {
+    display: none;
+  }
+  .filters {
+    margin: 4px 0 14px;
+  }
+  .series select {
+    font-size: 13px;
+    padding: 0 5px;
+    min-height: 40px;
+  }
+  .series label:not(.check) {
+    font-size: 12px;
+  }
+  .check {
+    font-size: 12px;
+    gap: 5px;
+  }
+  #overview {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  #overview article {
+    padding: 13px 12px;
+    gap: 7px;
+  }
+  #overview .diffCard {
+    display: none;
+  }
+  .periodTop {
+    gap: 8px;
+  }
+  .periodTop h2 {
+    font-size: 15px;
+  }
+  .periodTop span {
+    font-size: 12px;
+    min-width: 23px;
+    min-height: 23px;
+  }
+  .figures {
+    flex-wrap: wrap;
+  }
+  .figures b {
+    font-size: 21px;
+  }
+  .figures small {
+    margin: 0;
+    font-size: 11px;
+  }
+  .figures span {
+    font-size: 13px;
+  }
+  .views {
+    margin: 8px 0 14px;
+    gap: 20px;
+  }
+  .views button {
+    font-size: 15px;
+    min-height: 47px;
+  }
+  #roles {
+    gap: 1px;
+    justify-content: space-between;
+  }
+  #roles button {
+    padding: 0 9px;
+    font-size: 13px;
+    min-height: 34px;
+  }
+  .controls {
+    flex-wrap: wrap;
+    gap: 6px 13px;
+    margin-top: 11px;
+  }
+  .query {
+    min-width: 100%;
+  }
+  .query input {
+    font-size: 16px;
+  }
+  #min {
+    width: 59px;
+    padding: 4px 6px;
+    min-height: 33px;
+  }
+  .controls .check {
+    min-height: 36px;
+    font-size: 13px;
+  }
+  .info {
+    gap: 6px;
+    margin-top: 7px;
+  }
+  #count,
+  #sort,
+  #summaryCsv {
+    font-size: 12px;
+  }
+  #sort {
+    padding: 0 3px;
+  }
+  #summaryCsv {
+    padding: 0 7px;
+    gap: 4px;
+  }
+  #board {
+    margin-top: 11px;
+  }
+  .dataRow {
+    grid-template-columns: minmax(0, 1.3fr) 0.85fr 0.85fr 0.92fr;
+    gap: 10px;
+    font-size: 13px;
+    padding: 10px var(--pad);
+  }
+  .dataRow > :last-child {
+    display: none;
+  }
+  .name strong {
+    font-size: 14px;
+  }
+  .name small {
+    font-size: 11px;
+  }
+  .thead {
+    font-size: 12px;
+  }
+  .leadCard {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  #leads {
+    padding: 14px;
+  }
+  .leadHead h2 {
+    font-size: 17px;
+  }
+  #leadCsv {
+    font-size: 12px;
+    padding: 0 8px;
+    gap: 5px;
+  }
+  .omit label {
+    width: 100%;
+  }
+  #omit {
+    min-width: 0;
+    max-width: 48%;
+    flex: 1;
+  }
+  .opponent {
+    gap: 12px;
+  }
+  #detail .detailTable strong,
+  .opponent {
+    font-size: 13px;
+  }
+  footer {
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 379px) {
+  :root {
+    --pad: 10px;
+  }
+  .commands button {
+    font-size: 11px;
+    padding: 0 6px;
+  }
+  .commands #upload svg {
+    display: none;
+  }
+  .dataRow {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .name strong {
+    font-size: 13px;
+  }
+  #roles button {
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  .series .check {
+    font-size: 11px;
+  }
+  .opponent {
+    gap: 8px;
+  }
+  .info #count {
+    font-size: 11px;
+  }
+  #summaryCsv svg {
+    display: none;
+  }
+  #dates input {
+    font-size: 12px;
+    padding: 6px 1px;
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+  :root {
+    background: white;
+    color: #111;
+    color-scheme: light;
+    --panel: #fff;
+    --dark: #fff;
+    --a: #6333a8;
+    --b: #126531;
+    --up: #165c27;
+    --down: #ad3321;
+    --muted: #545454;
+    --line: #ced2d7;
+    --pad: 10px;
+  }
+  body {
+    overflow: visible !important;
+  }
+  .wrap {
+    width: 100%;
+  }
+  header,
+  footer,
+  .commands,
+  dialog,
+  #inspect,
+  #print,
+  #load,
+  #error,
+  .filters,
+  .views,
+  .pager,
+  .controls,
+  #roles,
+  .info button,
+  .info select,
+  .omitAction,
+  .back,
+  .matchesTitle button,
+  #leadCsv {
+    display: none !important;
+  }
+  #overview,
+  #overview article {
+    background: none !important;
+  }
+  #overview {
+    margin-bottom: 12px;
+  }
+  .figures,
+  .figures small,
+  .thead,
+  .detailTable > div,
+  .detailTable > div:not(:first-child) strong,
+  .leadBox > div span,
+  .after,
+  .omit select {
+    color: #111;
+  }
+  #source,
+  .thead,
+  .entry[aria-pressed="true"],
+  .opponent small,
+  .avatar {
+    background: white;
+    color: #161616;
+  }
+  .dataRow {
+    min-height: 0;
+    border-color: var(--line);
+    padding: 7px var(--pad);
+  }
+  .workspace {
+    display: block;
+  }
+  #detail {
+    position: static;
+    break-inside: avoid;
+  }
+  .leadCard {
+    break-inside: avoid;
+    gap: 12px;
+  }
+  .panel {
+    border-color: #ddd;
+  }
+}
+
+#scope {
+  display: none;
+}
+@media print {
+  #scope {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row top">
+        <div class="row brand">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MiA0MiI+PHJlY3Qgd2lkdGg9IjQyIiBoZWlnaHQ9IjQyIiByeD0iMTIiIGZpbGw9IiNiNWY1ODQiLz48cGF0aCBkPSJNMTAgMTBoMjBsLTQgN0gxMnptMiAxMWgxNGwtNCA3SDEyem0wIDExaDdsLTQgNGgtM3oiIGZpbGw9IiMxMDIwMWMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgLTIpIi8+PHBhdGggZD0ibTI5IDIwIDMgMS04IDE0LTMtMXoiIGZpbGw9IiMxMDIwMWMiLz48L3N2Zz4K" alt="" width="36" height="36" /><b>픽노트</b
+          ><span>PICKNOTE</span>
+        </div>
+        <div class="row commands">
+          <button id="help" data-icon="help">사용 안내</button>
+          <button id="reset" data-icon="reload" hidden>초기화</button>
+          <button id="upload" class="primary" data-icon="file">
+            경기 CSV 열기
+          </button>
+          <input id="file" type="file" hidden accept=".csv,text/csv" />
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="intro row">
+        <div>
+          <div class="row title">
+            <h1>드래프트 비교</h1>
+            <span id="source">가상 예시</span>
+          </div>
+          <div class="row source">
+            <span id="meta"></span><button id="inspect">자료 검사</button>
+          </div>
+        </div>
+        <button id="print" data-icon="printer">인쇄</button>
+      </section>
+      <div id="load" hidden role="status" class="row">
+        <span>경기 기록을 읽고 있어요</span>
+        <progress
+          id="progress"
+          aria-label="분석 진행률"
+          max="100"
+          value="0"
+        ></progress>
+        <button id="cancel">취소</button>
+      </div>
+      <div role="alert" id="error" hidden></div>
+      <div id="data" hidden>
+        <section class="filters" aria-label="경기 범위">
+          <div class="series">
+            <label>리그<select id="league"></select></label>
+            <label
+              >비교 기준<select id="type">
+                <option value="split">스플릿</option>
+                <option value="patch">패치</option>
+                <option value="date">날짜 범위</option>
+              </select></label
+            >
+            <label><span class="a">A</span> 구간<select id="a"></select></label>
+            <button
+              id="swap"
+              data-icon="swap"
+              aria-label="두 구간 바꾸기"
+            ></button>
+            <label><span class="b">B</span> 구간<select id="b"></select></label>
+            <label
+              >단계<select id="stage">
+                <option value="">전체</option>
+                <option value="0">일반 경기</option>
+                <option value="1">플레이오프</option>
+              </select></label
+            >
+            <label class="check"
+              ><input type="checkbox" id="complete" />완전 기록만</label
+            >
+          </div>
+          <div id="dates" hidden>
+            <label
+              ><span class="a">A</span
+              ><input id="aFrom" type="date" aria-label="A 시작일" /> –
+              <input id="aTo" type="date" aria-label="A 종료일"
+            /></label>
+            <label
+              ><span class="b">B</span
+              ><input id="bFrom" type="date" aria-label="B 시작일" /> –
+              <input id="bTo" type="date" aria-label="B 종료일"
+            /></label>
+          </div>
+        </section>
+        <div id="notice" hidden role="status"></div>
+        <section id="content" hidden>
+          <p id="scope"></p>
+          <section id="overview" aria-label="비교 구간 요약"></section>
+          <nav aria-label="분석 보기" class="row views">
+            <button aria-pressed="true" id="changes">선택과 승률</button>
+            <button aria-pressed="false" id="advantages">포지션 우위</button>
+          </nav>
+          <section id="picks" class="workspace" aria-label="챔피언 선택 비교">
+            <section class="panel list">
+              <div id="roles" class="row" aria-label="포지션 선택"></div>
+              <div class="controls row">
+                <label class="row query"
+                  ><i data-icon="search"></i
+                  ><input
+                    type="search"
+                    id="search"
+                    placeholder="챔피언 검색"
+                    aria-label="챔피언 검색"
+                /></label>
+                <label class="row limit"
+                  >최소
+                  <input
+                    id="min"
+                    type="number"
+                    min="1"
+                    max="10000"
+                    value="11"
+                    inputmode="numeric"
+                  />회</label
+                >
+                <label class="check"
+                  ><input type="checkbox" id="both" />양쪽 모두</label
+                >
+              </div>
+              <div class="row info">
+                <span id="count" role="status"></span
+                ><select id="sort" aria-label="정렬 기준">
+                  <option value="magnitude">선택률 변화 큰순</option>
+                  <option value="delta">선택률 상승순</option>
+                  <option value="fall">선택률 하락순</option>
+                  <option value="b">B 선택률순</option>
+                  <option value="winB">B 승률순</option>
+                  <option value="change">승률 상승순</option>
+                  <option value="ban">B 금지율순</option>
+                  <option value="name">이름순</option></select
+                ><button id="summaryCsv" data-icon="save">CSV</button>
+              </div>
+              <div id="board"></div>
+              <div class="row pager">
+                <button
+                  id="prev"
+                  data-icon="left"
+                  aria-label="이전 페이지"
+                ></button
+                ><span id="page"></span
+                ><button
+                  id="next"
+                  data-icon="right"
+                  aria-label="다음 페이지"
+                ></button>
+              </div>
+              <p class="muted foot">
+                선택률은 구간의 경기 수가 분모입니다. 최소 선택 수는 기본적으로
+                한쪽 구간에서만 충족해도 됩니다. %p는 B에서 A를 뺀
+                퍼센트포인트입니다.
+              </p>
+            </section>
+            <aside class="panel" id="detail"></aside>
+          </section>
+          <section id="leads" class="panel" hidden aria-label="포지션별 우위">
+            <div class="row leadHead">
+              <h2>15분 골드 우위와 승리</h2>
+              <button id="leadCsv" data-icon="save">비교 CSV</button>
+            </div>
+            <p class="muted">
+              같은 포지션에서 15분에 골드가 많았던 진영이 최종 승리한
+              비율입니다. 골드가 같거나 기록이 없는 경기는 제외합니다.
+            </p>
+            <div class="row omit">
+              <label>제외해 볼 챔피언<select id="omit"></select></label>
+              <span id="omitted"></span>
+            </div>
+            <div id="leadRows"></div>
+            <p class="muted">
+              제외 후에는 해당 챔피언이 어느 포지션에서든 선택된 경기를 양쪽
+              진영 모두에서 뺍니다. 표본 구성도 달라지므로 승리 원인으로 해석할
+              수 없습니다.
+            </p>
+          </section>
+        </section>
+      </div>
+      <noscript>기록을 분석하려면 JavaScript를 사용하세요.</noscript>
+    </main>
+    <footer class="wrap row">
+      <span>픽노트 &nbsp; 1.0</span
+      ><span>현재 탭에서만 처리 · 새로고침 시 초기화</span>
+    </footer>
+    <dialog id="modal" aria-labelledby="heading">
+      <div class="row modalTop">
+        <h2 id="heading"></h2>
+        <button id="close" aria-label="닫기" data-icon="close"></button>
+      </div>
+      <section id="modalBody"></section>
+    </dialog>
+    <script>
+"use strict";
+// 웹 워커와 Node.js에서 동일한 검증을 사용한다. 입력 코드는 실행하지 않는다.
+function pickReader() {
+  const roles = ["top", "jng", "mid", "bot", "sup"];
+  const needed = [
+    "gameid",
+    "league",
+    "date",
+    "position",
+    "side",
+    "result",
+    "champion",
+  ];
+  const bytes = 128 * 1024 * 1024;
+  function check(value, reason) {
+    if (!value) throw Error(reason);
+  }
+  function field(value, required = false) {
+    const s = value.trim().normalize("NFC");
+    check(
+      (!required || s.length) &&
+        s.length <= 100 &&
+        !/[\u0000-\u001f\u007f-\u009f\ud800-\udfff\u200b-\u200f\u202a-\u202e\u2066-\u2069]/u.test(
+          s,
+        ),
+      "문자열 형식",
+    );
+    return s;
+  }
+  function date(value) {
+    const day = value.trim().split(/[T ]/)[0].replaceAll("/", "-");
+    check(
+      /^\d{4}-\d{2}-\d{2}$/.test(day) &&
+        Number.isFinite(Date.parse(day)) &&
+        new Date(day).toISOString().slice(0, 10) === day,
+      "경기 날짜",
+    );
+    return day;
+  }
+  function makeTable() {
+    const groups = new Map(),
+      invalid = new Map(),
+      reasons = new Map();
+    let index,
+      rows = 0,
+      omitted = 0,
+      synthetic = false,
+      hasBans = false;
+    function consume(fields) {
+      if (!index) {
+        index = fields.map((v) =>
+          v
+            .trim()
+            .toLowerCase()
+            .replace(/^\ufeff/, ""),
+        );
+        check(
+          index.length <= 300 && index.length === new Set(index).size,
+          "중복 열이나 300개를 넘는 열이 있습니다.",
+        );
+        const missing = needed.filter((name) => !index.includes(name));
+        check(!missing.length, "필수 열을 확인하세요 · " + missing.join(", "));
+        hasBans = [1, 2, 3, 4, 5].every((n) => index.includes("ban" + n));
+        const columns = new Map(index.map((name, i) => [name, i]));
+        index = { length: index.length, columns };
+        return;
+      }
+      rows++;
+      check(rows <= 260000, "26만 행 이내로 파일을 나눠 주세요.");
+      const get = (k) => fields[index.columns.get(k)]?.trim() || "";
+      const id = get("gameid");
+      if (!id || id.length > 120) {
+        omitted++;
+        return;
+      }
+      if (invalid.has(id)) return;
+      try {
+        check(fields.length === index.length, "열 개수");
+        const side = get("side").toLowerCase();
+        const role = get("position").toLowerCase();
+        const group = side === "blue" ? 0 : side === "red" ? 1 : -1;
+        const slot = role === "team" ? 5 : roles.indexOf(role);
+        check(group >= 0 && slot >= 0, "진영 또는 포지션");
+        check(["0", "1", "0.0", "1.0"].includes(get("result")), "승패 형식");
+        const win = Number(get("result"));
+        const league = field(get("league"), true),
+          day = date(get("date")),
+          patch = field(get("patch")),
+          split = field(get("split"));
+        const phase = get("playoffs");
+        check(["", "0", "1", "0.0", "1.0"].includes(phase), "단계 형식");
+        const stage = phase === "" ? "" : String(Number(phase));
+        if (get("source_kind") === "picknote-demo") synthetic = true;
+        let game = groups.get(id);
+        if (!game) {
+          check(groups.size < 35000, "경기 수 상한");
+          game = {
+            day,
+            league,
+            patch,
+            split,
+            stage,
+            partial: false,
+            rows: [0, 0],
+            wins: [null, null],
+            picks: [[], []],
+            gold: [[], []],
+            bans: [[], []],
+          };
+          groups.set(id, game);
+        }
+        check(
+          day === game.day &&
+            league === game.league &&
+            patch === game.patch &&
+            split === game.split &&
+            stage === game.stage,
+          "같은 경기의 분류 불일치",
+        );
+        if (get("datacompleteness").toLowerCase() !== "complete")
+          game.partial = true;
+        check(!(game.rows[group] & (1 << slot)), "중복 경기 행");
+        game.rows[group] |= 1 << slot;
+        check(
+          game.wins[group] === null || game.wins[group] === win,
+          "같은 진영의 승패 불일치",
+        );
+        game.wins[group] = win;
+        if (slot === 5) {
+          if (hasBans)
+            game.bans[group] = [1, 2, 3, 4, 5]
+              .map((n) => field(get("ban" + n)))
+              .filter(
+                (v) => v && !/^(?:null|none|nan|-|no ?ban|n\/a)$/i.test(v),
+              );
+        } else {
+          game.picks[group][slot] = field(get("champion"), true);
+          const value = get("golddiffat15");
+          const length = get("gamelength");
+          const validLength = !length || Number(length) >= 900;
+          game.gold[group][slot] =
+            validLength && /^-?\d{1,6}(?:\.\d{1,6})?$/.test(value)
+              ? Number(value)
+              : null;
+        }
+      } catch (error) {
+        if (error.message === "경기 수 상한")
+          throw Error("한 번에 최대 35,000경기를 읽습니다. 파일을 나누세요.");
+        invalid.set(id, error.message);
+        groups.delete(id);
+      }
+    }
+    function finish() {
+      check(index, "열 이름이 있는 CSV를 선택하세요.");
+      const games = [];
+      let badGold = 0;
+      for (const [id, g] of groups) {
+        const p = g.picks.flat();
+        if (
+          !g.rows.every((n) => (n & 31) === 31) ||
+          g.wins[0] + g.wins[1] !== 1
+        ) {
+          invalid.set(id, "선수 10명 또는 승패 불일치");
+          continue;
+        }
+        if (new Set(p.map((name) => name.toLowerCase())).size !== 10) {
+          invalid.set(id, "중복 선택");
+          continue;
+        }
+        const picks = new Set(p),
+          bans = g.bans.flat();
+        g.bans =
+          bans.length === 10 &&
+          new Set(bans).size === 10 &&
+          !bans.some((ch) => picks.has(ch))
+            ? bans
+            : null;
+        for (let i = 0; i < 5; i++) {
+          const a = g.gold[0][i],
+            b = g.gold[1][i];
+          if (a === null || b === null || Math.abs(a + b) > 1e-6) {
+            if (a !== null || b !== null) badGold++;
+            g.gold[0][i] = null;
+          }
+        }
+        games.push({
+          day: g.day,
+          league: g.league,
+          patch: g.patch,
+          split: g.split,
+          stage: g.stage,
+          partial: g.partial,
+          wins: g.wins,
+          picks: g.picks,
+          gold: g.gold[0],
+          bans: g.bans,
+        });
+      }
+      for (const reason of invalid.values())
+        reasons.set(reason, (reasons.get(reason) || 0) + 1);
+      check(
+        games.length,
+        "분석할 수 있는 완성 경기가 없습니다. 진영별 다섯 포지션과 승패를 확인하세요.",
+      );
+      games.sort((a, b) => a.day.localeCompare(b.day));
+      return {
+        games,
+        quality: {
+          rows,
+          omitted,
+          invalid: invalid.size,
+          reasons: [...reasons],
+          badGold,
+          synthetic,
+        },
+      };
+    }
+    return { consume, finish };
+  }
+  function parser() {
+    // 따옴표, CRLF, 여러 줄과 블록 경계를 처리한다. 인용 부호가 깨진 파일은 거부한다.
+    const table = makeTable();
+    let values = [],
+      value = "",
+      quoted = false,
+      endQuote = false,
+      cr = false,
+      length = 0;
+    function column() {
+      check(values.length < 300, "한 행의 열 수가 한도를 초과합니다.");
+      values.push(value);
+      value = "";
+      endQuote = false;
+    }
+    function row() {
+      if (values.length || value.trim()) {
+        column();
+        table.consume(values);
+      }
+      values = [];
+      value = "";
+      length = 0;
+      endQuote = false;
+    }
+    function push(data) {
+      for (let i = 0; i < data.length; i++) {
+        const c = data[i];
+        if (cr) {
+          cr = false;
+          if (c === "\n") continue;
+        }
+        check(
+          c !== "\0" && ++length < 65536,
+          "CSV 형식이나 한 줄의 길이를 확인하세요.",
+        );
+        if (quoted) {
+          if (c === '"') {
+            quoted = false;
+            endQuote = true;
+          } else value += c;
+        } else if (c === ",") column();
+        else if (c === "\r" || c === "\n") {
+          row();
+          cr = c === "\r";
+        } else if (c === '"') {
+          if (endQuote) {
+            value += '"';
+            endQuote = false;
+            quoted = true;
+          } else {
+            check(!value, "CSV의 인용 부호를 확인하세요.");
+            quoted = true;
+          }
+        } else {
+          check(!endQuote, "CSV의 인용 부호 다음에 구분자가 없습니다.");
+          value += c;
+        }
+      }
+    }
+    function done() {
+      check(!quoted, "닫히지 않은 따옴표가 있습니다.");
+      row();
+      return table.finish();
+    }
+    return { push, done };
+  }
+  async function readChunks(size, getChunk, onProgress = () => {}) {
+    check(
+      Number.isSafeInteger(size) && size >= 0 && size <= bytes,
+      "128 MiB 이내의 UTF-8 CSV를 선택하세요.",
+    );
+    const decoder = new TextDecoder("utf-8", { fatal: true });
+    const csv = parser(),
+      chunk = 1024 * 1024;
+    let pos = 0;
+    try {
+      while (pos < size) {
+        const end = Math.min(pos + chunk, size);
+        const data = await getChunk(pos, end);
+        check(
+          data instanceof ArrayBuffer && data.byteLength === end - pos,
+          "원본 파일을 읽을 수 없습니다.",
+        );
+        csv.push(decoder.decode(data, { stream: true }));
+        pos += data.byteLength;
+        onProgress(Math.floor((pos / size) * 95));
+      }
+      csv.push(decoder.decode());
+    } catch (e) {
+      if (e instanceof TypeError)
+        throw Error("UTF-8로 저장된 CSV를 선택하세요.");
+      throw e;
+    }
+    return csv.done();
+  }
+  function read(file, onProgress) {
+    return readChunks(
+      file?.size,
+      (start, end) => file.slice(start, end).arrayBuffer(),
+      onProgress,
+    );
+  }
+  return { read, readChunks, parser, roles, bytes };
+}
+if (typeof module !== "undefined") module.exports = pickReader;
+
+</script>
+    <script>
+"use strict";
+function pickSample() {
+  // 고유한 이름과 일정으로 자동 생성한다. 실제 대회 자료가 아니다.
+  const roles = ["top", "jng", "mid", "bot", "sup"];
+  const pool = [
+    ["Rill", "Grove", "North", "Vest", "Cloud", "Dune", "Crag", "Flint"],
+    ["Timber", "Frost", "Lynx", "Mist", "Bark", "Mica", "Ash", "Root"],
+    ["Orbit", "Blaze", "Lumen", "Echo", "Soula", "Air", "Kite", "Prism"],
+    ["Ray", "Pearl", "Iris", "Pixel", "Ochre", "Wing", "Rusk", "Drift"],
+    ["River", "Fern", "Bloom", "Aqua", "Bell", "Ridge", "Opal", "Gale"],
+  ];
+  let seed = 1183;
+  function random() {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  function remove(list, index = Math.floor(random() * list.length)) {
+    return list.splice(index, 1)[0];
+  }
+  const header = [
+    "source_kind",
+    "gameid",
+    "league",
+    "date",
+    "split",
+    "patch",
+    "playoffs",
+    "datacompleteness",
+    "side",
+    "result",
+    "position",
+    "champion",
+    "golddiffat15",
+    "ban1",
+    "ban2",
+    "ban3",
+    "ban4",
+    "ban5",
+  ];
+  const lines = [header.join(",")];
+  for (const league of ["PICK A", "PICK B"]) {
+    for (let i = 0; i < 240; i++) {
+      const later = i >= 120,
+        partial = i % 17 === 14;
+      const w = random() < 0.52 ? 0 : 1;
+      const day = new Date(Date.UTC(2026, later ? 6 : 2, (i % 120) + 1))
+        .toISOString()
+        .slice(0, 10);
+      const shared = [
+        "picknote-demo",
+        league + "-" + i,
+        league,
+        day,
+        later ? "Summer" : "Spring",
+        "1." + String(1 + Math.floor(i / 40)).padStart(2, "0"),
+        +(i % 120 >= 100),
+        partial ? "partial" : "complete",
+      ];
+      const picks = [[], []],
+        remaining = [],
+        gd = [];
+      for (let j = 0; j < roles.length; j++) {
+        const bag = [...pool[j]];
+        const leader = j === 2 ? 2 : j === 3 ? 4 : (j + 1) % 5;
+        const first =
+          random() < (later ? 0.38 : 0.09)
+            ? leader
+            : Math.floor(random() * bag.length);
+        picks[0].push(remove(bag, first));
+        picks[1].push(remove(bag));
+        remaining.push(...bag);
+        const size = Math.floor(random() * 1820);
+        gd.push((random() < 0.55 + 0.035 * j ? 1 : -1) * (w ? -1 : 1) * size);
+      }
+      for (let side = 0; side < 2; side++) {
+        const base = [...shared, side ? "Red" : "Blue", +(side === w)];
+        for (const [idx, role] of roles.entries()) {
+          lines.push(
+            [
+              ...base,
+              role,
+              picks[side][idx],
+              partial ? "" : gd[idx] * (side ? -1 : 1),
+              "",
+              "",
+              "",
+              "",
+              "",
+            ].join(","),
+          );
+        }
+        lines.push(
+          [
+            ...base,
+            "team",
+            "",
+            "",
+            ...Array.from({ length: 5 }, () => remove(remaining)),
+          ].join(","),
+        );
+      }
+    }
+  }
+  return "\ufeff" + lines.join("\r\n") + "\r\n";
+}
+if (typeof module !== "undefined") module.exports = pickSample;
+
+</script>
+    <script>
+"use strict";
+function pickStats() {
+  const roles = ["top", "jng", "mid", "bot", "sup"];
+  const names = ["탑", "정글", "미드", "바텀", "서포터"];
+  const title = (role) =>
+    role === "all" ? "전체 포지션" : names[roles.indexOf(role)];
+  const ratio = (n, d) => (d ? n / d : null);
+  const diff = (a, b) => (a === null || b === null ? null : b - a);
+  const distinct = (rows, key) =>
+    Array.from(new Set(rows.map((g) => g[key]).filter(Boolean)));
+  const leagues = (db) =>
+    distinct(db.games, "league").sort((a, b) => a.localeCompare(b));
+  const byLeague = (db, key) => db.games.filter((g) => g.league === key);
+  function wilson(w, n) {
+    if (!n) return null;
+    const z = 1.95996398454,
+      ratio = w / n,
+      shift = (z * z) / n;
+    const gap = z * Math.sqrt((ratio * (1 - ratio) + shift / 4) / n);
+    return [
+      Math.max(0, (ratio + shift / 2 - gap) / (1 + shift)),
+      Math.min(1, (ratio + shift / 2 + gap) / (1 + shift)),
+    ];
+  }
+  function defaults(db, league) {
+    const keys = leagues(db);
+    league =
+      league || ["LCK", "PICK A"].find((k) => keys.includes(k)) || keys[0];
+    const games = byLeague(db, league);
+    const splits = distinct(games, "split"),
+      patches = distinct(games, "patch");
+    const type =
+      splits.length >= 2 ? "split" : patches.length >= 2 ? "patch" : "date";
+    return {
+      league,
+      type,
+      role: "all",
+      stage: "",
+      complete: false,
+      min: 11,
+      search: "",
+      both: false,
+      ...pair(games, type),
+    };
+  }
+  function pair(games, type) {
+    if (!games.length) throw Error("리그를 선택하세요.");
+    if (type === "date") {
+      const days = distinct(games, "day");
+      const n = Math.max(1, Math.floor(days.length / 2));
+      return {
+        a: [days[0], days[n - 1]],
+        b: [days[n] || days[0], days.at(-1)],
+      };
+    }
+    const terms = distinct(games, type);
+    const last = terms.at(-1) || "";
+    const second = terms.at(-2) || last;
+    return { a: second, b: last };
+  }
+  function label(f, key) {
+    return f.type === "date" ? f[key].join(" – ") : f[key];
+  }
+  function candidates(games, f) {
+    if (
+      !["date", "patch", "split"].includes(f.type) ||
+      !["all", ...roles].includes(f.role) ||
+      !["", "1", "0"].includes(f.stage)
+    )
+      throw Error("비교 조건을 확인하세요.");
+    if (!Number.isInteger(f.min) || f.min < 1 || f.min > 10000)
+      throw Error("최소 선택 수는 1~10,000 사이입니다.");
+    if (f.type === "date") {
+      for (const span of [f.a, f.b]) {
+        if (
+          !Array.isArray(span) ||
+          span.length !== 2 ||
+          span.some(
+            (day) =>
+              !/^\d{4}-\d\d-\d\d$/.test(day) ||
+              !Number.isFinite(Date.parse(day)) ||
+              new Date(day).toISOString().slice(0, 10) !== day,
+          ) ||
+          span[0] > span[1]
+        )
+          throw Error("두 구간의 시작일과 종료일을 확인하세요.");
+      }
+      if (f.a[1] >= f.b[0] && f.b[1] >= f.a[0])
+        throw Error("기간이 겹칩니다. 각 구간의 날짜를 다르게 정해 주세요.");
+    } else if (!f.a || !f.b || f.a === f.b)
+      throw Error("비교할 구간을 두 가지로 선택하세요.");
+    const filtered = games.filter(
+      (g) =>
+        g.league === f.league &&
+        (!f.stage || g.stage === f.stage) &&
+        (!f.complete || !g.partial),
+    );
+    return [f.a, f.b].map((key) =>
+      filtered.filter((g) =>
+        f.type === "date"
+          ? g.day >= key[0] && g.day <= key[1]
+          : g[f.type] === key,
+      ),
+    );
+  }
+  const empty = () => ({ n: 0, w: 0, gd: 0, gold: 0, roles: [0, 0, 0, 0, 0] });
+  function plus(item, game, side, idx) {
+    item.n++;
+    item.w += game.wins[side];
+    if (game.gold[idx] !== null) {
+      item.gd++;
+      item.gold += game.gold[idx] * (side === 0 ? 1 : -1);
+    }
+    item.roles[idx]++;
+  }
+  function period(games, role) {
+    const picks = new Map(),
+      bans = new Map();
+    let drafts = 0,
+      partial = 0;
+    for (const g of games) {
+      if (g.bans) {
+        drafts++;
+        for (const name of g.bans) bans.set(name, (bans.get(name) || 0) + 1);
+      }
+      if (g.partial) partial++;
+      for (let idx = 0; idx < 5; idx++) {
+        if (role !== "all" && roles[idx] !== role) continue;
+        for (let side = 0; side < 2; side++) {
+          const name = g.picks[side][idx];
+          if (!picks.has(name)) picks.set(name, empty());
+          plus(picks.get(name), g, side, idx);
+        }
+      }
+    }
+    return { games, picks, bans, n: games.length, drafts, partial };
+  }
+  function player(block, name) {
+    const rec = block.picks.get(name) || empty();
+    const banned = block.bans.get(name) || 0;
+    return {
+      ...rec,
+      banned,
+      banrate: ratio(banned, block.drafts),
+      wr: ratio(rec.w, rec.n),
+      pr: ratio(rec.n, block.n),
+      mean: ratio(rec.gold, rec.gd),
+      ci: wilson(rec.w, rec.n),
+    };
+  }
+  function analysis(db, f) {
+    const groups = candidates(db.games, f);
+    const [a, b] = groups.map((records) => period(records, f.role));
+    const rows = [];
+    for (const name of new Set([...a.picks.keys(), ...b.picks.keys()])) {
+      const x = player(a, name),
+        y = player(b, name);
+      const main = y.n ? y : x;
+      const role = roles[main.roles.indexOf(Math.max(...main.roles))];
+      rows.push({
+        name,
+        role,
+        a: x,
+        b: y,
+        delta: diff(x.pr, y.pr),
+        change: diff(x.wr, y.wr),
+        banChange: diff(x.banrate, y.banrate),
+      });
+    }
+    return { a, b, rows, f };
+  }
+  function filtered(result, sort = "magnitude", descending = true) {
+    const f = result.f;
+    const q = f.search?.toLowerCase().trim() || "";
+    const list = result.rows.filter(
+      (r) =>
+        (f.both ? Math.min : Math.max)(r.a.n, r.b.n) >= f.min &&
+        r.name.toLowerCase().includes(q),
+    );
+    const metric = (r) => {
+      if (sort === "magnitude")
+        return r.delta === null ? null : Math.abs(r.delta);
+      if (["a", "b"].includes(sort)) return r[sort].pr;
+      if (sort === "winB") return r.b.wr;
+      if (sort === "winA") return r.a.wr;
+      if (sort === "ban") return r.b.banrate;
+      return r[sort];
+    };
+    return list.sort((a, b) => {
+      const x = metric(a),
+        y = metric(b);
+      if (x == null && y != null) return 1;
+      if (y == null && x != null) return -1;
+      let v = 0;
+      if (x != null && y != null)
+        v = typeof x === "string" ? x.localeCompare(y) : x - y;
+      return (
+        v * (descending ? -1 : 1) ||
+        b.b.n - a.b.n ||
+        a.name.localeCompare(b.name)
+      );
+    });
+  }
+  function matchups(result, champion) {
+    const opponents = new Map();
+    for (const side of ["a", "b"]) {
+      for (const g of result[side].games) {
+        for (let n = 0; n < 2; n++) {
+          const idx = g.picks[n].indexOf(champion);
+          if (
+            idx < 0 ||
+            (result.f.role !== "all" && result.f.role !== roles[idx])
+          )
+            continue;
+          const name = g.picks[1 - n][idx],
+            k = JSON.stringify([idx, name]);
+          if (!opponents.has(k))
+            opponents.set(k, {
+              name,
+              role: roles[idx],
+              a: empty(),
+              b: empty(),
+            });
+          plus(opponents.get(k)[side], g, n, idx);
+        }
+      }
+    }
+    return [...opponents.values()].sort(
+      (x, y) => y.b.n + y.a.n - (x.b.n + x.a.n) || x.name.localeCompare(y.name),
+    );
+  }
+  function leads(block, omit = "") {
+    const stats = roles.map((role) => ({
+      role,
+      n: 0,
+      w: 0,
+      ties: 0,
+      missing: 0,
+      excluded: 0,
+    }));
+    for (const g of block.games) {
+      if (omit && g.picks.some((p) => p.includes(omit))) {
+        for (const item of stats) item.excluded++;
+        continue;
+      }
+      for (const [i, stat] of stats.entries()) {
+        const delta = g.gold[i];
+        if (delta === null) stat.missing++;
+        else if (delta === 0) stat.ties++;
+        else {
+          stat.n++;
+          stat.w += g.wins[delta > 0 ? 0 : 1];
+        }
+      }
+    }
+    return stats.map((s) => ({
+      ...s,
+      wr: ratio(s.w, s.n),
+      ci: wilson(s.w, s.n),
+    }));
+  }
+  function neutral(value) {
+    if (value == null) return "";
+    if (typeof value === "number") return String(Number(value.toFixed(6)));
+    const s = String(value);
+    return (
+      '"' +
+      ((/^\s*[=+@\-＝＋＠－]/u.test(s) ? "'" : "") + s).replaceAll('"', '""') +
+      '"'
+    );
+  }
+  function csv(result, rows, focus, type = "summary", synthetic = false) {
+    const f = result.f;
+    const headers = [
+      "자료",
+      "리그",
+      "단계",
+      "완전기록만",
+      "비교기준",
+      "구간",
+      "조건",
+      "경기수",
+      "부분기록",
+    ];
+    const data = [];
+    for (const key of ["a", "b"]) {
+      const block = result[key];
+      const prefix = [
+        synthetic ? "가상 예시" : "사용자 CSV",
+        f.league,
+        { "": "전체", 0: "일반 경기", 1: "플레이오프" }[f.stage],
+        Number(f.complete),
+        f.type,
+        key.toUpperCase(),
+        label(f, key),
+        block.n,
+        block.partial,
+      ];
+      const pct = (n) => (n === null ? null : n * 100);
+      if (type === "summary") {
+        if (key === "a")
+          headers.push(
+            "선택 포지션",
+            "챔피언",
+            "선택수",
+            "선택률(%)",
+            "승리",
+            "승률(%)",
+            "윌슨 하한(%)",
+            "윌슨 상한(%)",
+            "15분 골드 차이 평균",
+            "골드 표본",
+            "금지",
+            "금지 표본",
+            "금지율(%)",
+          );
+        for (const r of rows) {
+          const p = r[key];
+          data.push([
+            ...prefix,
+            title(f.role),
+            r.name,
+            p.n,
+            pct(p.pr),
+            p.w,
+            pct(p.wr),
+            pct(p.ci?.[0] ?? null),
+            pct(p.ci?.[1] ?? null),
+            p.mean,
+            p.gd,
+            block.drafts ? p.banned : null,
+            block.drafts,
+            pct(p.banrate),
+          ]);
+        }
+      } else if (type === "matchups") {
+        if (key === "a")
+          headers.push(
+            "선택",
+            "포지션",
+            "상대",
+            "대결",
+            "승리",
+            "승률(%)",
+            "15분 골드 차이 평균",
+            "골드 표본",
+          );
+        for (const r of matchups(result, focus)) {
+          const p = r[key];
+          data.push([
+            ...prefix,
+            focus,
+            title(r.role),
+            r.name,
+            p.n,
+            p.w,
+            pct(ratio(p.w, p.n)),
+            ratio(p.gold, p.gd),
+            p.gd,
+          ]);
+        }
+      } else if (type === "leads") {
+        if (key === "a")
+          headers.push(
+            "제외한 선택",
+            "포지션",
+            "우위 경기 수",
+            "우위 팀 승리",
+            "우위 승률(%)",
+            "동률",
+            "기록 없음",
+            "제외 경기",
+          );
+        for (const excluded of focus ? ["", focus] : [""]) {
+          for (const row of leads(block, excluded))
+            data.push([
+              ...prefix,
+              excluded,
+              title(row.role),
+              row.n,
+              row.w,
+              pct(row.wr),
+              row.ties,
+              row.missing,
+              row.excluded,
+            ]);
+        }
+      } else throw Error("저장할 표를 확인하세요.");
+    }
+    return (
+      "\ufeff" +
+      [headers, ...data].map((row) => row.map(neutral).join(",")).join("\r\n") +
+      "\r\n"
+    );
+  }
+  return {
+    roles,
+    names,
+    title,
+    ratio,
+    diff,
+    distinct,
+    leagues,
+    byLeague,
+    wilson,
+    defaults,
+    pair,
+    label,
+    analysis,
+    filtered,
+    matchups,
+    leads,
+    csv,
+  };
+}
+if (typeof module !== "undefined") module.exports = pickStats;
+
+</script>
+    <script>
+"use strict";
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const S = pickStats();
+  const make = (name, text, cls) => {
+    const n = document.createElement(name);
+    if (text !== undefined) n.textContent = text;
+    if (cls) n.className = cls;
+    return n;
+  };
+  const icons = {
+    help: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4.5 2.6Q12 12 12 14m0 3h.01",
+    reload:
+      "M20 11A8 8 0 0 0 6 6L3.5 9m0-6v6h6m-5 4a8 8 0 0 0 14 5l2-3m0 6v-6h-6",
+    file: "M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6",
+    printer: "M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11h1",
+    save: "M12 3v12m-5-5 5 5-5-5M4 16v5h16v-5M7 10l5 5 5-5",
+    swap: "M4 8h16l-4-4M20 16H4l4 4",
+    left: "M15 5l-7 7 7 7",
+    right: "M9 5l7 7-7 7",
+    close: "M6 6l12 12M6 18 18 6",
+    search: "M18 10A7.5 7.5 0 1 1 3 10a7.5 7.5 0 1 1 15 0m-2 6 5 5",
+  };
+  function icon(key) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS(svg.namespaceURI, "path");
+    path.setAttribute("d", icons[key]);
+    svg.append(path);
+    return svg;
+  }
+  document
+    .querySelectorAll("[data-icon]")
+    .forEach((n) => n.prepend(icon(n.dataset.icon)));
+  function button(label, onClick, cls) {
+    const n = make("button", label, cls);
+    n.onclick = onClick;
+    return n;
+  }
+  function pressed(el, active) {
+    el.setAttribute("aria-pressed", String(active));
+  }
+  const pct = (n) => (n == null ? "—" : (n * 100).toFixed(1) + "%");
+  const fmt = (n) => n.toLocaleString("ko-KR");
+  const delta = (n) =>
+    n == null ? "—" : (n > 0 ? "+" : "") + (n * 100).toFixed(1) + "%p";
+  const ink = (n) => (n == null || n === 0 ? "mute" : n > 0 ? "rise" : "fall");
+  const signed = (n) =>
+    n == null ? "—" : (n > 0 ? "+" : "") + fmt(Math.round(n));
+  const ci = (n) => (n ? pct(n[0]) + " ~ " + pct(n[1]) : "표본 없음");
+  const nGames = (n) => fmt(n) + "경기";
+  const shortName = (name) => [...name].slice(0, 2).join("").toUpperCase();
+  const fill = (select, options) =>
+    select.replaceChildren(...options.map((k) => new Option(k, k)));
+  let db,
+    f,
+    result,
+    selected = null,
+    rows = [],
+    page = 0,
+    view = "changes",
+    active = null;
+  const size = 10;
+  function alert(text) {
+    $("error").hidden = false;
+    $("error").textContent = text;
+    $("error").scrollIntoView({ block: "nearest" });
+  }
+  function modal(title) {
+    $("heading").textContent = title;
+    $("modalBody").replaceChildren();
+    if (!$("modal").open) $("modal").showModal();
+    $("modal").scrollTop = 0;
+    return $("modalBody");
+  }
+  $("close").onclick = () => $("modal").close();
+  $("modal").onclose = () => $("modalBody").replaceChildren();
+  function save(value, name) {
+    const a = make("a");
+    a.href = URL.createObjectURL(
+      new Blob([value], { type: "text/csv;charset=utf-8" }),
+    );
+    a.download = name + ".csv";
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  }
+  function download(type, focus = selected) {
+    if (!result) return;
+    save(
+      S.csv(result, rows, focus, type, db.quality.synthetic),
+      "picknote-" + type,
+    );
+  }
+  $("summaryCsv").onclick = () => download("summary");
+  $("leadCsv").onclick = () => download("leads", $("omit").value);
+  $("print").onclick = () => window.print();
+  $("help").onclick = () => {
+    const b = modal("픽노트 사용 안내");
+    const sections = [
+      [
+        "경기 파일 열기",
+        "경기마다 블루와 레드의 다섯 포지션이 있는 UTF-8 CSV를 고르세요. 드래그해서 열 수도 있습니다. 한 번에 128 MiB, 26만 행까지 읽습니다. 파일은 외부로 전송되지 않습니다.",
+      ],
+      [
+        "필수 열",
+        "gameid, league, date, position, side, result, champion이 필요합니다. 포지션은 top, jng, mid, bot, sup이고 팀 합계 행은 team입니다. 구간 비교에는 split과 patch, 단계에는 playoffs를 사용합니다.",
+      ],
+      [
+        "구간 선택",
+        "날짜가 겹치지 않는 두 구간, 서로 다른 스플릿 또는 패치를 고르세요. 기록이 부족하면 최소 선택 수를 낮추거나 완전 기록만 옵션을 끄세요.",
+      ],
+      [
+        "선택과 금지",
+        "선택률은 해당 포지션에서 선택한 경기 수를 구간 경기 수로 나눕니다. 주 포지션은 B에서 가장 많이 등장한 위치입니다. B에 없으면 A를 사용합니다. 금지율은 양 팀의 유효 금지 10개가 확인되는 경기에서 계산하며 포지션 필터를 적용하지 않습니다.",
+      ],
+      [
+        "결과 해석",
+        "구간의 승률 범위는 윌슨 95% 구간입니다. 대진과 팀 전력을 따로 보정하지 않습니다. 인쇄에는 현재 페이지와 선택한 항목이, CSV에는 필터를 통과한 전체 기록이 들어갑니다.",
+      ],
+      [
+        "자료 보관",
+        "초기화하거나 탭을 닫으면 현재 분석 자료가 사라집니다. 받은 파일은 별도로 관리하세요. 실제 대회 데이터의 사용 조건은 자료 제공처에서 확인하세요.",
+      ],
+    ];
+    for (const [title, desc] of sections)
+      b.append(make("h3", title), make("p", desc));
+    b.append(
+      button(
+        "가상 경기 CSV 받기",
+        () => save(pickSample(), "picknote-demo"),
+        "primary",
+      ),
+    );
+  };
+  $("inspect").onclick = () => {
+    if (!db) return;
+    const q = db.quality,
+      b = modal("자료 검사 결과");
+    for (const [label, value] of [
+      ["읽은 행", fmt(q.rows)],
+      ["식별할 수 없는 행", fmt(q.omitted)],
+      ["제외한 경기", fmt(q.invalid)],
+      ["분석 대상", nGames(db.games.length)],
+      ["부분 기록", nGames(db.games.filter((g) => g.partial).length)],
+      ["금지 10개 확인", nGames(db.games.filter((g) => g.bans).length)],
+      ["양쪽 골드 차이 불일치", fmt(q.badGold) + "쌍"],
+    ])
+      b.append(pair(label, value));
+    for (const [label, n] of q.reasons) b.append(pair(label, nGames(n)));
+    b.append(
+      make(
+        "p",
+        "선수 행이 완전하고 양쪽 승패가 서로 다른 경기를 사용합니다. 팀명은 읽지 않습니다. 골드 차이는 같은 포지션에서 양쪽 수치의 합이 0일 때만 인정합니다.",
+      ),
+    );
+  };
+  function stop() {
+    if (active) {
+      active.worker.terminate();
+      URL.revokeObjectURL(active.url);
+      active = null;
+    }
+    $("load").hidden = true;
+    $("upload").disabled = false;
+    $("data").inert = false;
+  }
+  // Keep the original File on the page. Some WebKit file origins cannot
+  // dereference it in a blob worker. A single request is outstanding at a time.
+  function runWorker(parse) {
+    let waiting;
+    const getChunk = (start, end) =>
+      new Promise((deliver) => {
+        waiting = deliver;
+        postMessage({ start, end });
+      });
+    self.onmessage = async ({ data: part }) => {
+      if (waiting) {
+        const deliver = waiting;
+        waiting = null;
+        deliver(part);
+        return;
+      }
+      try {
+        const data = await parse.readChunks(part.size, getChunk, (n) =>
+          postMessage({ n }),
+        );
+        postMessage({ data });
+      } catch (err) {
+        postMessage({ message: err.message });
+      }
+    };
+  }
+  function read(file) {
+    stop();
+    $("load").hidden = false;
+    $("progress").value = 0;
+    $("error").hidden = true;
+    $("upload").disabled = true;
+    $("data").inert = true;
+    const source =
+      "(" + runWorker.toString() + ")((" + pickReader.toString() + ")());\n";
+    const url = URL.createObjectURL(
+      new Blob([source], { type: "text/javascript" }),
+    );
+    let worker;
+    try {
+      worker = new Worker(url);
+      active = { worker, url };
+      worker.onmessage = async (e) => {
+        if (active?.worker !== worker) return;
+        if ("start" in e.data) {
+          try {
+            const buffer = await file
+              .slice(e.data.start, e.data.end)
+              .arrayBuffer();
+            if (active?.worker === worker) worker.postMessage(buffer, [buffer]);
+          } catch {
+            if (active?.worker === worker) {
+              stop();
+              alert("파일을 읽지 못했습니다. 기존 분석은 유지했습니다.");
+            }
+          }
+          return;
+        }
+        if ("n" in e.data) {
+          $("progress").value = e.data.n;
+          return;
+        }
+        stop();
+        if (e.data.message) {
+          alert(e.data.message + " 기존 분석은 유지했습니다.");
+          return;
+        }
+        initialize(e.data.data);
+      };
+      worker.onerror = () => {
+        if (active?.worker === worker) {
+          stop();
+          alert(
+            "로컬 분석 작업을 실행할 수 없습니다. 브라우저 설정을 확인하세요.",
+          );
+        }
+      };
+      worker.postMessage({ size: file.size });
+    } catch {
+      URL.revokeObjectURL(url);
+      stop();
+      alert("현재 브라우저에서 로컬 분석을 실행할 수 없습니다.");
+    }
+  }
+  const sample = () => read(new Blob([pickSample()]));
+  $("cancel").onclick = stop;
+  $("reset").onclick = sample;
+  $("upload").onclick = () => $("file").click();
+  $("file").onchange = () => {
+    const file = $("file").files[0];
+    $("file").value = "";
+    if (file) read(file);
+  };
+  window.ondragover = (e) => e.preventDefault();
+  window.ondrop = (e) => {
+    e.preventDefault();
+    if ($("modal").open) return;
+    const files = e.dataTransfer.files;
+    if (files.length !== 1) {
+      alert("한 번에 한 파일을 선택하세요.");
+      return;
+    }
+    read(files[0]);
+  };
+  function initialize(data) {
+    db = data;
+    f = S.defaults(db);
+    selected = null;
+    page = 0;
+    result = null;
+    rows = [];
+    view = "changes";
+    $("min").removeAttribute("aria-invalid");
+    $("source").textContent = db.quality.synthetic ? "가상 예시" : "내 CSV";
+    $("reset").hidden = db.quality.synthetic;
+    const dates = db.games[0].day + " – " + db.games.at(-1).day;
+    $("meta").textContent = [
+      dates,
+      nGames(db.games.length),
+      S.leagues(db).length + "개 리그",
+    ].join(" · ");
+    $("inspect").textContent =
+      db.quality.omitted || db.quality.invalid ? "제외 내역" : "자료 검사";
+    $("inspect").classList.toggle(
+      "warn",
+      !!(db.quality.omitted || db.quality.invalid),
+    );
+    if (db.quality.omitted || db.quality.invalid)
+      alert(
+        fmt(db.quality.omitted) +
+          "행과 " +
+          fmt(db.quality.invalid) +
+          "경기를 제외했습니다. 자료 검사에서 확인하세요.",
+      );
+    $("data").hidden = false;
+    fill($("league"), S.leagues(db));
+    $("league").value = f.league;
+    $("complete").checked = false;
+    $("stage").value = "";
+    $("both").checked = false;
+    $("min").value = f.min;
+    $("search").value = "";
+    $("sort").value = "magnitude";
+    $("detail").replaceChildren();
+    $("omit").replaceChildren();
+    $("leadRows").replaceChildren();
+    $("board").replaceChildren();
+    $("overview").replaceChildren();
+    setup();
+    render();
+  }
+  function setup() {
+    const games = S.byLeague(db, f.league);
+    $("type").value = f.type;
+    for (const option of $("type").options)
+      option.disabled =
+        option.value !== "date" && S.distinct(games, option.value).length < 2;
+    const dates = f.type === "date";
+    $("dates").hidden = !dates;
+    for (const key of ["a", "b"]) {
+      const select = $(key);
+      select.disabled = dates;
+      fill(select, dates ? ["아래 날짜"] : S.distinct(games, f.type));
+      if (dates) {
+        for (const [index, suffix] of ["From", "To"].entries()) {
+          const field = $(key + suffix);
+          field.min = games[0].day;
+          field.max = games.at(-1).day;
+          field.value = f[key][index];
+        }
+      } else select.value = f[key];
+    }
+  }
+  $("league").onchange = () => {
+    const before = f;
+    f = S.defaults(db, $("league").value);
+    Object.assign(f, {
+      role: before.role,
+      min: before.min,
+      complete: before.complete,
+      both: before.both,
+      stage: before.stage,
+      search: before.search,
+    });
+    setup();
+    render();
+  };
+  $("type").onchange = () => {
+    f.type = $("type").value;
+    Object.assign(f, S.pair(S.byLeague(db, f.league), f.type));
+    setup();
+    render();
+  };
+  for (const k of ["a", "b"]) {
+    $(k).onchange = () => {
+      f[k] = $(k).value;
+      render();
+    };
+    for (const [i, suffix] of ["From", "To"].entries())
+      $(k + suffix).onchange = (e) => {
+        f[k][i] = e.target.value;
+        render();
+      };
+  }
+  $("swap").onclick = () => {
+    [f.a, f.b] = [f.b, f.a];
+    setup();
+    render();
+  };
+  $("stage").onchange = () => {
+    f.stage = $("stage").value;
+    render();
+  };
+  $("complete").onchange = () => {
+    f.complete = $("complete").checked;
+    render();
+  };
+  $("both").onchange = () => {
+    f.both = $("both").checked;
+    refresh();
+  };
+  $("min").oninput = () => {
+    const field = $("min");
+    if (!field.value || !field.validity.valid) {
+      field.setAttribute("aria-invalid", "true");
+      return;
+    }
+    field.removeAttribute("aria-invalid");
+    f.min = Number(field.value);
+    refresh();
+  };
+  $("min").onchange = () => {
+    $("min").value = f.min;
+    $("min").removeAttribute("aria-invalid");
+  };
+  $("search").oninput = () => {
+    f.search = $("search").value;
+    refresh();
+  };
+  $("sort").onchange = refresh;
+  $("changes").onclick = () => {
+    view = "changes";
+    showView();
+  };
+  $("advantages").onclick = () => {
+    view = "advantages";
+    showView();
+  };
+  $("omit").onchange = drawLeads;
+  $("prev").onclick = () => turn(-1);
+  $("next").onclick = () => turn(1);
+  const roles = ["all", ...S.roles].map((role) => {
+    const b = button(role === "all" ? "전체" : S.title(role), () => {
+      f.role = role;
+      render();
+    });
+    $("roles").append(b);
+    return [role, b];
+  });
+  function turn(step) {
+    const next = page + step;
+    if (next < 0 || next * size >= rows.length) return;
+    page = next;
+    selected = rows[page * size].name;
+    drawPage();
+    $("roles").scrollIntoView({ block: "nearest" });
+  }
+  function render() {
+    page = 0;
+    $("content").hidden = false;
+    $("notice").hidden = true;
+    $("print").disabled = false;
+    roles.forEach(([role, b]) => pressed(b, f.role === role));
+    try {
+      result = S.analysis(db, f);
+    } catch (e) {
+      result = null;
+      $("content").hidden = true;
+      $("notice").hidden = false;
+      $("notice").textContent = e.message;
+      $("print").disabled = true;
+      return;
+    }
+    const a = result.a,
+      b = result.b;
+    if (!a.n || !b.n) {
+      $("notice").textContent =
+        "선택 범위의 " +
+        (!a.n && !b.n ? "두 구간에" : !a.n ? "A에" : "B에") +
+        " 경기가 없습니다. 리그, 단계 또는 완전 기록 조건을 확인하세요.";
+      $("notice").hidden = false;
+    }
+    $("overview").replaceChildren();
+    for (const key of ["a", "b"]) {
+      const block = result[key];
+      const card = make("article", undefined, "period " + key);
+      const top = make("div", undefined, "row periodTop");
+      top.append(make("span", key.toUpperCase()), make("h2", S.label(f, key)));
+      const figures = make("div", undefined, "row figures");
+      figures.append(
+        make("b", fmt(block.n)),
+        make("span", "경기"),
+        make("small", "부분 기록 " + fmt(block.partial)),
+      );
+      card.append(top, figures);
+      $("overview").append(card);
+    }
+    const summary = make("article", undefined, "diffCard");
+    const top = make("div", undefined, "row periodTop");
+    top.append(icon("swap"), make("h2", "선택된 챔피언"));
+    const counts = make("div", undefined, "row figures");
+    counts.append(
+      make("b", fmt(result.rows.length)),
+      make("span", "종"),
+      make(
+        "small",
+        "공통 " + result.rows.filter((r) => r.a.n && r.b.n).length + "종",
+      ),
+    );
+    summary.append(top, counts);
+    $("overview").append(summary);
+    refresh();
+    showView();
+  }
+  function refresh() {
+    if (!result) return;
+    const order = $("sort").value;
+    rows = S.filtered(
+      result,
+      order === "fall" ? "delta" : order,
+      !["name", "fall"].includes(order),
+    );
+    page = 0;
+    if (!rows.slice(0, size).some((r) => r.name === selected))
+      selected = rows[0]?.name ?? null;
+    $("summaryCsv").disabled = !rows.length;
+    $("count").textContent =
+      fmt(rows.length) + "종 / " + fmt(result.rows.length) + "종";
+    drawPage();
+  }
+  function meter(value, cls) {
+    const bar = make("span", undefined, "meter " + cls);
+    const body = make("span");
+    body.style.width = (value || 0) * 100 + "%";
+    bar.append(body);
+    bar.setAttribute("aria-hidden", "true");
+    return bar;
+  }
+  function drawPage() {
+    const board = $("board");
+    board.replaceChildren();
+    const head = make("div", undefined, "thead dataRow");
+    ["챔피언", "A 선택률", "B 선택률", "변화", "B 승률"].forEach((s) =>
+      head.append(make("span", s)),
+    );
+    board.append(head);
+    if (!rows.length) {
+      const empty = make("div", undefined, "empty");
+      empty.append(
+        make("b", "조건에 맞는 선택이 없습니다."),
+        button("필터 풀기", () => {
+          f.role = "all";
+          f.min = 1;
+          f.search = "";
+          f.both = false;
+          $("search").value = "";
+          $("min").value = "1";
+          $("both").checked = false;
+          render();
+        }),
+      );
+      board.append(empty);
+    }
+    for (const r of rows.slice(page * size, (page + 1) * size)) {
+      const item = button(
+        "",
+        () => {
+          selected = r.name;
+          drawPage();
+          const selection = $("board").querySelector("[aria-pressed=true]");
+          selection?.focus({ preventScroll: true });
+          if (window.matchMedia("(max-width: 930px)").matches) {
+            $("detail").scrollIntoView({ block: "start" });
+            $("detail").focus({ preventScroll: true });
+          }
+        },
+        "dataRow entry",
+      );
+      pressed(item, r.name === selected);
+      const name = make("span", undefined, "name");
+      name.append(make("strong", r.name), make("small", S.title(r.role)));
+      item.append(name);
+      for (const key of ["a", "b"]) {
+        const node = make("span", undefined, "stack");
+        node.append(make("b", pct(r[key].pr)), meter(r[key].pr, key));
+        item.append(node);
+      }
+      item.append(
+        make("span", delta(r.delta), ink(r.delta)),
+        make("span", pct(r.b.wr)),
+      );
+      board.append(item);
+    }
+    $("prev").disabled = page === 0;
+    $("next").disabled = (page + 1) * size >= rows.length;
+    $("page").textContent = rows.length
+      ? page + 1 + " / " + Math.ceil(rows.length)
+      : "0 / 0";
+    renderDetail();
+  }
+  function pair(name, value, extra = "") {
+    const row = make("div", undefined, "row pair");
+    row.append(make("span", name), make("b", value, extra));
+    return row;
+  }
+  function renderDetail() {
+    const node = $("detail");
+    node.replaceChildren();
+    node.tabIndex = -1;
+    const current = rows.find((row) => row.name === selected);
+    if (!current) {
+      node.append(
+        make(
+          "p",
+          "왼쪽 목록에서 챔피언을 고르면 세부 전적이 표시됩니다.",
+          "muted",
+        ),
+      );
+      return;
+    }
+    const title = make("div", undefined, "row chosen");
+    const mark = make("span", shortName(selected), "avatar");
+    mark.setAttribute("aria-hidden", "true");
+    const sub = make("div");
+    sub.append(
+      make("small", "선택 기록 · " + S.title(f.role), "muted"),
+      make("h2", selected),
+    );
+    title.append(mark, sub);
+    node.append(title);
+    const statistics = make("div", undefined, "detailTable");
+    function items(key, left, right) {
+      const row = make("div");
+      row.append(
+        make("span", key),
+        make("strong", left, "a"),
+        make("strong", right, "b"),
+      );
+      statistics.append(row);
+    }
+    const a = current.a,
+      b = current.b;
+    items("지표", "A", "B");
+    items("선택", a.n + "회", b.n + "회");
+    items(
+      "승패",
+      a.w + "승 " + (a.n - a.w) + "패",
+      b.w + "승 " + (b.n - b.w) + "패",
+    );
+    items("승률", pct(a.wr), pct(b.wr));
+    items("금지율", pct(a.banrate), pct(b.banrate));
+    items("15분 골드 차이", signed(a.mean), signed(b.mean));
+    items("골드 표본", nGames(a.gd), nGames(b.gd));
+    node.append(statistics);
+    const fold = make("details");
+    fold.append(make("summary", "승률 구간과 금지 표본"));
+    for (const key of ["a", "b"]) {
+      const label = key.toUpperCase();
+      fold.append(
+        pair(label + " 승률 95%", ci(current[key].ci)),
+        pair(
+          label + " 금지",
+          result[key].drafts
+            ? current[key].banned + " / " + nGames(result[key].drafts)
+            : "자료 없음",
+        ),
+      );
+    }
+    node.append(fold);
+    const matchups = S.matchups(result, selected);
+    const header = make("div", undefined, "row matchesTitle");
+    header.append(
+      make("h3", "같은 포지션 맞대결"),
+      button("전부 보기", () => showMatchups(matchups)),
+    );
+    node.append(header);
+    for (const m of matchups.slice(0, 4)) {
+      const row = make("div", undefined, "row opponent");
+      const first = make("span");
+      first.append(make("small", S.title(m.role)), make("b", m.name));
+      row.append(first);
+      for (const key of ["a", "b"]) {
+        const rec = m[key];
+        row.append(
+          make(
+            "span",
+            key.toUpperCase() +
+              " " +
+              (rec.n ? rec.w + "승 " + (rec.n - rec.w) + "패" : "—"),
+            key,
+          ),
+        );
+      }
+      node.append(row);
+    }
+    node.append(
+      button(
+        "이 선택을 빼고 포지션 비교",
+        () => {
+          view = "advantages";
+          showView();
+          $("advantages").scrollIntoView({ block: "start" });
+        },
+        "primary omitAction",
+      ),
+      button(
+        "목록으로 돌아가기",
+        () => {
+          $("roles").scrollIntoView({ block: "start" });
+          $("board")
+            .querySelector("[aria-pressed=true]")
+            ?.focus({ preventScroll: true });
+        },
+        "back",
+      ),
+    );
+  }
+  function showMatchups(matches) {
+    const b = modal(selected + " · 단일 포지션 맞대결");
+    b.append(
+      make(
+        "p",
+        "같은 경기에서 동일한 포지션을 맡은 상대와의 승패입니다. 15분 골드 차이는 기록된 경기만 반영합니다.",
+        "muted",
+      ),
+    );
+    b.append(button("맞대결 CSV", () => download("matchups"), "primary"));
+    for (const m of matches) {
+      const card = make("section", undefined, "opCard");
+      card.append(make("h3", S.title(m.role) + " · " + m.name));
+      for (const key of ["a", "b"]) {
+        const row = m[key];
+        card.append(
+          pair(
+            key.toUpperCase() + " 승패",
+            row.n
+              ? row.w +
+                  "승 " +
+                  (row.n - row.w) +
+                  "패 · " +
+                  pct(S.ratio(row.w, row.n))
+              : "—",
+            key,
+          ),
+          pair(
+            "15분 골드 차이",
+            signed(S.ratio(row.gold, row.gd)) + " · " + nGames(row.gd),
+          ),
+        );
+      }
+      b.append(card);
+    }
+  }
+  function printScope() {
+    if (!result) return;
+    const scope = [
+      f.league,
+      { "": "전체 단계", 0: "일반 경기", 1: "플레이오프" }[f.stage],
+      f.complete ? "완전 기록만" : "부분 기록 포함",
+    ];
+    if (view === "changes")
+      scope.push(
+        S.title(f.role),
+        "최소 " + f.min + "회" + (f.both ? " 양쪽 충족" : " 한쪽 충족"),
+        f.search ? "검색 " + f.search : "",
+        $("sort").selectedOptions[0].textContent,
+        "페이지 " + $("page").textContent,
+      );
+    else
+      scope.push(
+        "15분 골드 우위",
+        $("omit").value ? "제외 " + $("omit").value : "제외 없음",
+      );
+    $("scope").textContent = scope.filter(Boolean).join(" · ");
+  }
+  window.addEventListener("beforeprint", printScope);
+  function showView() {
+    const main = view === "changes";
+    pressed($("changes"), main);
+    pressed($("advantages"), !main);
+    $("picks").hidden = !main;
+    $("leads").hidden = main;
+    if (main) return;
+    const values = new Set();
+    for (const block of [result.a, result.b])
+      for (const game of block.games)
+        for (const side of game.picks)
+          for (const name of side) values.add(name);
+    $("omit").replaceChildren(
+      new Option("제외 안 함", ""),
+      ...[...values].sort().map((n) => new Option(n, n)),
+    );
+    $("omit").value = selected || "";
+    drawLeads();
+  }
+  function drawLeads() {
+    const focus = $("omit").value;
+    const info = [result.a, result.b].map((block) => [
+      S.leads(block),
+      S.leads(block, focus),
+    ]);
+    $("omitted").textContent = focus
+      ? "A " +
+        nGames(info[0][1][0].excluded) +
+        " · B " +
+        nGames(info[1][1][0].excluded) +
+        " 제외"
+      : "전체 기준";
+    const root = $("leadRows");
+    root.replaceChildren();
+    for (let i = 0; i < 5; i++) {
+      const card = make("article", undefined, "leadCard");
+      card.append(make("h3", S.names[i]));
+      for (const [j, key] of ["a", "b"].entries()) {
+        const stat = info[j][0][i],
+          after = info[j][1][i];
+        const box = make("div", undefined, "leadBox " + key);
+        const head = make("div", undefined, "row");
+        head.append(
+          make("b", key.toUpperCase()),
+          make("strong", pct(stat.wr)),
+          make("span", stat.w + "승 / " + nGames(stat.n)),
+        );
+        box.append(
+          head,
+          meter(stat.wr, key),
+          make(
+            "p",
+            "동률 " +
+              stat.ties +
+              " · 미기록 " +
+              stat.missing +
+              " · 95% 구간 " +
+              ci(stat.ci),
+            "muted",
+          ),
+        );
+        if (focus) {
+          const change = S.diff(stat.wr, after.wr);
+          const line = make("p", undefined, "row after");
+          line.append(
+            make("span", "제외 후 " + pct(after.wr) + " · " + nGames(after.n)),
+            make("strong", delta(change), ink(change)),
+          );
+          box.append(line);
+        }
+        card.append(box);
+      }
+      root.append(card);
+    }
+  }
+  sample();
+})();
+
+</script>
+  </body>
+</html>

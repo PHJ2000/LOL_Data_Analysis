@@ -210,3 +210,43 @@ test("CLI는 기존 파일을 보존", () => {
     fs.rmdirSync(folder);
   }
 });
+test("두 블록에 걸친 한글 UTF-8, 순차 전송과 진행률", async () => {
+  const rows = small();
+  set(rows, 1, "champion", "한글");
+  const csv = rows.join("\r\n");
+  const boundary = 1024 * 1024;
+  const offset =
+    boundary - Buffer.byteLength(csv.slice(0, csv.indexOf("한글"))) - 1;
+  const file = new Blob(["\n".repeat(offset), csv]);
+  const reads = [],
+    progress = [];
+  const data = await R.readChunks(
+    file.size,
+    (a, b) => {
+      reads.push([a, b]);
+      return file.slice(a, b).arrayBuffer();
+    },
+    (n) => progress.push(n),
+  );
+  assert.deepEqual(reads, [
+    [0, boundary],
+    [boundary, file.size],
+  ]);
+  assert.deepEqual(progress, [94, 95]);
+  assert.deepEqual(data, parse(rows));
+  assert.equal(data.games[0].picks[0][0], "한글");
+});
+test("크기 오류나 전송 중 잘린 파일은 재시도 없이 거부", async () => {
+  for (const size of [1.25, -1, R.bytes + 1, NaN]) {
+    await assert.rejects(
+      R.readChunks(size, () => assert.fail("읽기 금지")),
+      /128/,
+    );
+  }
+  for (const length of [0, 3, 5]) {
+    await assert.rejects(
+      R.readChunks(4, () => new ArrayBuffer(length)),
+      /원본 파일/,
+    );
+  }
+});

@@ -3,7 +3,12 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 const fs = require("node:fs/promises");
 const { pathToFileURL } = require("node:url");
-const { chromium } = require("playwright");
+const { chromium, firefox, webkit } = require("playwright");
+const engineName = process.env.ENGINE || "chromium";
+const browserType = [chromium, firefox, webkit].find(
+  (b) => b.name() === engineName,
+);
+if (!browserType) throw Error("ENGINE must be chromium, firefox or webkit");
 const R = require("../app/records.js")(),
   sample = require("../app/demo.js"),
   S = require("../app/stats.js")();
@@ -16,8 +21,9 @@ const url = pathToFileURL(
   ),
 ).href;
 before(async () => {
-  browser = await chromium.launch({
-    channel: process.env.PLAYWRIGHT_CHANNEL || undefined,
+  browser = await browserType.launch({
+    channel:
+      engineName === "chromium" ? process.env.PLAYWRIGHT_CHANNEL : undefined,
   });
 });
 after(async () => {
@@ -26,7 +32,7 @@ after(async () => {
 const scenario = (name, run, width = 1376) =>
   test(name, async () => {
     const p = await browser.newPage({ viewport: { width, height: 910 } });
-    p.setDefaultTimeout(6000);
+    p.setDefaultTimeout(9000);
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.message));
     p.on("request", (req) => {
@@ -174,3 +180,51 @@ scenario("도움말, 자료 검사, 인쇄", async (p) => {
   assert.equal(await p.locator("#upload").isVisible(), false);
   assert.equal(await p.locator("#overview").isVisible(), true);
 });
+scenario(
+  "전송 도중 취소하고 새 파일 열기, 뒤늦게 온 데이터 무시",
+  async (p) => {
+    await p.evaluate(() => {
+      const read = Blob.prototype.arrayBuffer;
+      Blob.prototype.arrayBuffer = function () {
+        const chunk = this;
+        Blob.prototype.arrayBuffer = read;
+        return new Promise((resolve) => {
+          window.continueRead = () => resolve(read.call(chunk));
+        });
+      };
+    });
+    await p.setInputFiles("#file", data(sample().replaceAll("PICK A", "OLD")));
+    await p.waitForFunction(() => !!window.continueRead);
+    await p.click("#cancel");
+    assert.equal(await p.inputValue("#league"), "PICK A");
+    assert.equal(await p.isEnabled("#upload"), true);
+    const text = sample()
+      .replaceAll("PICK A", "NEW")
+      .replaceAll("picknote-demo", "test");
+    await p.setInputFiles("#file", data("\n".repeat(2 * 1024 * 1024) + text));
+    await p.evaluate(() => window.continueRead());
+    await p.waitForFunction(
+      () => document.querySelector("#source").textContent === "내 CSV",
+    );
+    assert.equal(await p.inputValue("#league"), "NEW");
+    assert.equal(await p.isVisible("#error"), false);
+  },
+);
+scenario(
+  "기기에서 원본 블록을 읽지 못해도 작업을 닫고 다시 선택 가능",
+  async (p) => {
+    await p.evaluate(() => {
+      const read = Blob.prototype.arrayBuffer;
+      Blob.prototype.arrayBuffer = () => {
+        Blob.prototype.arrayBuffer = read;
+        return Promise.reject(new Error("read"));
+      };
+    });
+    await p.setInputFiles("#file", data(sample()));
+    await p.waitForSelector("#error");
+    assert.match(await p.innerText("#error"), /기존 분석/);
+    assert.equal(await p.isVisible("#load"), false);
+    assert.equal(await p.isEnabled("#upload"), true);
+    assert.equal(await p.inputValue("#league"), "PICK A");
+  },
+);

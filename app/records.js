@@ -284,19 +284,26 @@ function pickReader() {
     }
     return { push, done };
   }
-  async function read(file, onProgress = () => {}) {
-    check(file && file.size <= bytes, "128 MiB 이내의 UTF-8 CSV를 선택하세요.");
+  async function readChunks(size, getChunk, onProgress = () => {}) {
+    check(
+      Number.isSafeInteger(size) && size >= 0 && size <= bytes,
+      "128 MiB 이내의 UTF-8 CSV를 선택하세요.",
+    );
     const decoder = new TextDecoder("utf-8", { fatal: true });
     const csv = parser(),
       chunk = 1024 * 1024;
     let pos = 0;
     try {
-      while (pos < file.size) {
-        const data = await file.slice(pos, pos + chunk).arrayBuffer();
-        check(data.byteLength > 0, "원본 파일을 읽을 수 없습니다.");
+      while (pos < size) {
+        const end = Math.min(pos + chunk, size);
+        const data = await getChunk(pos, end);
+        check(
+          data instanceof ArrayBuffer && data.byteLength === end - pos,
+          "원본 파일을 읽을 수 없습니다.",
+        );
         csv.push(decoder.decode(data, { stream: true }));
         pos += data.byteLength;
-        onProgress(Math.floor((pos / file.size) * 95));
+        onProgress(Math.floor((pos / size) * 95));
       }
       csv.push(decoder.decode());
     } catch (e) {
@@ -306,6 +313,13 @@ function pickReader() {
     }
     return csv.done();
   }
-  return { read, parser, roles, bytes };
+  function read(file, onProgress) {
+    return readChunks(
+      file?.size,
+      (start, end) => file.slice(start, end).arrayBuffer(),
+      onProgress,
+    );
+  }
+  return { read, readChunks, parser, roles, bytes };
 }
 if (typeof module !== "undefined") module.exports = pickReader;

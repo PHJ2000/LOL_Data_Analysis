@@ -167,6 +167,32 @@
     $("upload").disabled = false;
     $("data").inert = false;
   }
+  // Keep the original File on the page. Some WebKit file origins cannot
+  // dereference it in a blob worker. A single request is outstanding at a time.
+  function runWorker(parse) {
+    let waiting;
+    const getChunk = (start, end) =>
+      new Promise((deliver) => {
+        waiting = deliver;
+        postMessage({ start, end });
+      });
+    self.onmessage = async ({ data: part }) => {
+      if (waiting) {
+        const deliver = waiting;
+        waiting = null;
+        deliver(part);
+        return;
+      }
+      try {
+        const data = await parse.readChunks(part.size, getChunk, (n) =>
+          postMessage({ n }),
+        );
+        postMessage({ data });
+      } catch (err) {
+        postMessage({ message: err.message });
+      }
+    };
+  }
   function read(file) {
     stop();
     $("load").hidden = false;
@@ -175,9 +201,7 @@
     $("upload").disabled = true;
     $("data").inert = true;
     const source =
-      "const parse=(" +
-      pickReader.toString() +
-      ")(); onmessage=async e=>{try{const data=await parse.read(e.data,n=>postMessage({n})); postMessage({data})}catch(err){postMessage({message:err.message})}}";
+      "(" + runWorker.toString() + ")((" + pickReader.toString() + ")());\n";
     const url = URL.createObjectURL(
       new Blob([source], { type: "text/javascript" }),
     );
@@ -185,8 +209,22 @@
     try {
       worker = new Worker(url);
       active = { worker, url };
-      worker.onmessage = (e) => {
+      worker.onmessage = async (e) => {
         if (active?.worker !== worker) return;
+        if ("start" in e.data) {
+          try {
+            const buffer = await file
+              .slice(e.data.start, e.data.end)
+              .arrayBuffer();
+            if (active?.worker === worker) worker.postMessage(buffer, [buffer]);
+          } catch {
+            if (active?.worker === worker) {
+              stop();
+              alert("파일을 읽지 못했습니다. 기존 분석은 유지했습니다.");
+            }
+          }
+          return;
+        }
         if ("n" in e.data) {
           $("progress").value = e.data.n;
           return;
@@ -206,7 +244,7 @@
           );
         }
       };
-      worker.postMessage(file);
+      worker.postMessage({ size: file.size });
     } catch {
       URL.revokeObjectURL(url);
       stop();
